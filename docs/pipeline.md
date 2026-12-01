@@ -82,6 +82,14 @@ The pipeline file itself is not edited during a slice: acceptance ticks the chec
   - experiment: `SKILL.md` names `IGNORED_PATH_CHANGED` in step 5, and the first S-0004 or later slice run after the pinned copy is refreshed lists ignored-path warnings (or says there are none) at the top of its review summary. The test suite still passes
   - allowed_paths: skills/raes-slice/SKILL.md
 
+- [ ] S-0009 | review | Settle what the kit expects of the local git repository
+
+  - question: what does RAES Lite assume about git around a slice: which branch a slice starts from, whether the tree must be clean or committed before baseline and after acceptance, who commits (agent or human) and when, and how pushes and PRs fit, given that AGENTS.md forbids pushing? Where does the kit state this today, and where is it silent?
+  - scope: read-only inspection of README.md, skills/raes-slice/SKILL.md, the scripts, templates/, AGENTS.md and git history (including how S-0001 to S-0006 were actually branched and merged); propose a decision
+  - out_of_scope: changing any script, SKILL.md, template or AGENTS.md; creating branches, commits, tags or PRs
+  - experiment: the kit says nothing about branches or commits, and the scripts only check working-tree state, so the answer is a new proposed decision rather than a pointer to existing text
+  - allowed_paths: docs/decisions.md
+
 ## Handoff Notes
 
 ### S-0000
