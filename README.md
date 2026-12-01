@@ -75,7 +75,7 @@ What the agent must do, and when it must flag or stop, is defined once in `AGENT
 - **Agents propose and humans promote.** Agents may append proposed decisions; only humans change invariants and intent.
 - **Rights follow boundaries.** Inside a well-bounded unit with explicit contracts, the agent works with more freedom. Changing a contract, or crossing a boundary, needs a human.
 - **Thresholds are set in advance.** Decide before you see a plan which changes are fine to make, which wait for a human, and which are refused.
-- **Decisions can be provisional.** Record what evidence would confirm or overturn a decision, then supersede it with a new entry. The log stays append-only.
+- **Any decision can be overturned:** record the evidence that would confirm or overturn it, then supersede it with a new entry.
 
 ## Execution
 
