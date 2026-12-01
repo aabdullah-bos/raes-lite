@@ -15,6 +15,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+sys.dont_write_bytecode = True  # Never leave __pycache__/ next to the scripts.
+
 
 REQUIRED_SOURCES = (
     "build_intent",
