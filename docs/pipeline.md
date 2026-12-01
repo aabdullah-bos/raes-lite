@@ -54,7 +54,7 @@ The pipeline file itself is not edited during a slice: acceptance ticks the chec
   - experiment: the template has the new header, the example row has the same six values in the new order, and the test suite still passes
   - allowed_paths: templates/decisions.template.md
 
-- [ ] S-0005 | execution | Define decision statuses in the kit
+- [x] S-0005 | execution | Define decision statuses in the kit
 
   - scope: apply L-009 to the shipped kit. In `templates/decisions.template.md`, replace the text above the table with the status definitions and the Status-cell editing rule from `docs/decisions.md`, and change the example row's status from `provisional` to `accepted`. In the README's Decision rights section, replace "Decisions can be provisional" with "Any decision can be overturned: record the evidence that would confirm or overturn it, then supersede it with a new entry"
   - out_of_scope: the table header and column order (S-0004), `docs/decisions.md`, every other README section, `AGENTS.template.md`, `SKILL.md`
@@ -144,3 +144,17 @@ Reordered the table header and the example row in `templates/decisions.template.
 - Flags raised: none.
 - Proposed decisions: none.
 - Next recommended slice: S-0005 (define decision statuses in the kit). It edits the same template and depends on this column order.
+
+### S-0005
+
+In `templates/decisions.template.md`, replaced the text above the table with the four L-009 statuses and the Status-cell rule from `docs/decisions.md`, with one change: `superseded by D-xxx` instead of `L-xxx`, to match the template's `D-001` example row. The example row's status changed from `provisional` to `accepted`. The header and column order are unchanged. In `README.md`, the Decision rights bullet "**Decisions can be provisional.** …" was replaced in full with "**Any decision can be overturned:** record the evidence that would confirm or overturn it, then supersede it with a new entry."
+
+- Validation: a check script (no `provisional` in any file `git archive HEAD` exports, the exact four-status list, the Status-cell rule, the example row, the header and the README bullet) failed before the edits (6 failures) and passed after. The unittest suite passes (71 tests). Inspection was `validated` with `in_scope`, with no warnings. All pinned scripts ran with `PYTHONDONTWRITEBYTECODE=1`.
+- Experiment held: no shipped file uses `provisional`, the template lists exactly `proposed`, `accepted`, `superseded by D-xxx` and `promoted`, and the test suite still passes.
+- Ignored-path warnings: none. The pinned copy predates S-0008, so this note doesn't count toward S-0008's experiment.
+- Flags raised (both settled by the human before the edits):
+  - README bullet: the human chose to replace the whole bullet and drop "The log stays append-only." The README no longer mentions append-only; the shipped template still states the rule. The new bullet uses a bold phrase and colon, unlike the period style of its neighbours.
+  - ID prefix: the human chose `D-xxx` over `L-xxx` or a neutral `<ID>`. No script parses decision IDs, so this is wording only.
+- Acceptance: the first attempt was blocked with `VALIDATION_STATE_STALE` (repository fingerprint mismatch). Right afterwards, the pinned `_repository_state` reproduced the inspection fingerprint exactly, and `git status --porcelain --ignored` showed only the two edited files. The second attempt was accepted. The cause wasn't found; something temporary seems to have existed in the repo during the first attempt. If it happens again, record what `git status --porcelain --ignored` shows at the moment of the block.
+- Proposed decisions: none.
+- Next recommended slice: S-0006 (stop the scripts from writing bytecode).
