@@ -13,6 +13,8 @@ import sys
 from pathlib import Path
 from typing import Any
 
+sys.dont_write_bytecode = True  # Never leave __pycache__/ next to the scripts.
+
 from preflight import PreflightFailure, make_error, parse_pipeline, sha256_bytes, sha256_text
 
 

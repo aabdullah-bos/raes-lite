@@ -61,7 +61,7 @@ The pipeline file itself is not edited during a slice: acceptance ticks the chec
   - experiment: no shipped file except git history uses `provisional` as a status, the template lists exactly the four statuses in L-009, and the test suite still passes
   - allowed_paths: templates/decisions.template.md, README.md
 
-- [ ] S-0006 | execution | Stop the scripts from writing bytecode
+- [x] S-0006 | execution | Stop the scripts from writing bytecode
 
   - scope: make `preflight.py`, `inspect_result.py` and `accept_slice.py` set `sys.dont_write_bytecode = True` before they import each other, so running them never creates `__pycache__/` next to the scripts, whether or not `PYTHONDONTWRITEBYTECODE` is set. Write a failing test first
   - out_of_scope: the pinned copy in `.claude/skills/`, the scripts' behavior and JSON output, `SKILL.md`, the tests' own bytecode
@@ -81,6 +81,14 @@ The pipeline file itself is not edited during a slice: acceptance ticks the chec
   - out_of_scope: the scripts and their JSON output, every other step of `SKILL.md`, the other warning codes, the pinned copy in `.claude/skills/`
   - experiment: `SKILL.md` names `IGNORED_PATH_CHANGED` in step 5, and the first S-0004 or later slice run after the pinned copy is refreshed lists ignored-path warnings (or says there are none) at the top of its review summary. The test suite still passes
   - allowed_paths: skills/raes-slice/SKILL.md
+
+- [ ] S-0009 | review | Settle what the kit expects of the local git repository
+
+  - question: what does RAES Lite assume about git around a slice: which branch a slice starts from, whether the tree must be clean or committed before baseline and after acceptance, who commits (agent or human) and when, and how pushes and PRs fit, given that AGENTS.md forbids pushing? Where does the kit state this today, and where is it silent?
+  - scope: read-only inspection of README.md, skills/raes-slice/SKILL.md, the scripts, templates/, AGENTS.md and git history (including how S-0001 to S-0006 were actually branched and merged); propose a decision
+  - out_of_scope: changing any script, SKILL.md, template or AGENTS.md; creating branches, commits, tags or PRs
+  - experiment: the kit says nothing about branches or commits, and the scripts only check working-tree state, so the answer is a new proposed decision rather than a pointer to existing text
+  - allowed_paths: docs/decisions.md
 
 ## Handoff Notes
 
@@ -158,3 +166,14 @@ In `templates/decisions.template.md`, replaced the text above the table with the
 - Acceptance: the first attempt was blocked with `VALIDATION_STATE_STALE` (repository fingerprint mismatch). Right afterwards, the pinned `_repository_state` reproduced the inspection fingerprint exactly, and `git status --porcelain --ignored` showed only the two edited files. The second attempt was accepted. The cause wasn't found; something temporary seems to have existed in the repo during the first attempt. If it happens again, record what `git status --porcelain --ignored` shows at the moment of the block.
 - Proposed decisions: none.
 - Next recommended slice: S-0006 (stop the scripts from writing bytecode).
+
+### S-0006
+
+`preflight.py`, `inspect_result.py` and `accept_slice.py` in `skills/raes-slice/scripts/` each set `sys.dont_write_bytecode = True` after their standard-library imports and before any import of another script. Running them no longer creates `__pycache__/` next to the scripts, whether or not `PYTHONDONTWRITEBYTECODE` is set. The scripts' behavior and JSON output are unchanged. Added `skills/raes-slice/tests/test_no_bytecode.py`, which copies `scripts/` to a temporary folder, runs each script with `--help` with `PYTHONDONTWRITEBYTECODE` and `PYTHONPYCACHEPREFIX` unset, and checks that no `__pycache__/` appears.
+
+- Validation: the new test failed before the change (2 failures) and passes after. The full unittest suite passes (72 tests: 71 existing plus 1 new). Inspection was `validated` with `in_scope`. All pinned scripts ran with `PYTHONDONTWRITEBYTECODE=1`.
+- Experiment held, with one nuance. Before the change, `inspect_result.py` wrote `preflight.cpython-312.pyc` and `accept_slice.py` wrote `.pyc` files for both scripts it imports. After the change, neither writes anything. The `preflight.py` case passed even before the change, because it imports no other script. It got the line anyway, as the scope says, so it stays covered if it ever imports one.
+- Ignored-path warnings: none. The pinned copy predates S-0008, so this note doesn't count toward S-0008's experiment.
+- Flags raised: none blocking. A point for the human: `sys.dont_write_bytecode` applies to the whole process, so anything that imports a script as a module (today, only the test suite) also stops writing bytecode for the rest of that process. It has no effect when the scripts are run from the command line, which is how the skill uses them.
+- Proposed decisions: none.
+- Next recommended slice: S-0007 (tell users what a version number promises). Once a release includes S-0006 and the pinned copy is refreshed, agents no longer need `PYTHONDONTWRITEBYTECODE=1`.
