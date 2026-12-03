@@ -90,6 +90,13 @@ The pipeline file itself is not edited during a slice: acceptance ticks the chec
   - experiment: the kit says nothing about branches or commits, and the scripts only check working-tree state, so the answer is a new proposed decision rather than a pointer to existing text
   - allowed_paths: docs/decisions.md
 
+- [ ] S-0010 | execution | Fail the tests when a script contract changes
+
+  - scope: add `skills/raes-slice/tests/test_contract_snapshot.py` and a golden file `skills/raes-slice/tests/fixtures/contract.json` recording the scripts' contracts as listed in `docs/release.md`: the slice declaration format and body field names, the lite artifact paths, every script's subcommands and flags (taken from its argparse parser), the JSON keys each script writes (gathered by running it against the existing fixtures, nested keys included), the keys `inspect_result.py` reads from `validation.json`, every warning, error and status code, and `SCHEMA_VERSION` and `SUPPORTED_CONTRACT_VERSION`. The test rebuilds the snapshot from the current scripts and fails with a readable diff when it differs from the golden file. Write the test first, against a golden file that leaves out one known flag, and watch it fail
+  - out_of_scope: the scripts and their behavior, `SKILL.md`, `docs/release.md`, the archive contents contract (`.gitattributes`), any check that compares two git tags, the pinned copy in `.claude/skills/`
+  - experiment: the new test passes on the current scripts. In a scratch copy, renaming a JSON key, removing a flag or adding a warning code each makes it fail with a diff naming that item. All existing tests still pass
+  - allowed_paths: skills/raes-slice/tests/**
+
 ## Handoff Notes
 
 ### S-0000
