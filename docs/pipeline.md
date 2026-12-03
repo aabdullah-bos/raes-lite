@@ -68,7 +68,7 @@ The pipeline file itself is not edited during a slice: acceptance ticks the chec
   - experiment: a test that copies the scripts to a temporary folder and runs each one without `PYTHONDONTWRITEBYTECODE` finds no `__pycache__/` there afterwards; it fails before the change and passes after. All existing tests still pass
   - allowed_paths: skills/raes-slice/**
 
-- [ ] S-0007 | execution | Tell users what a version number promises
+- [x] S-0007 | execution | Tell users what a version number promises
 
   - scope: in the README's "Using this kit" section, after the paragraph about using a tagged release, add: "Until 1.0, a MINOR version may change a contract: the slice format, the artifact paths, or the scripts' JSON and flags. Pin a tag, and read the release notes before upgrading." (L-011)
   - out_of_scope: every other README section and paragraph, `docs/release.md`, the templates, the scripts
@@ -177,3 +177,14 @@ In `templates/decisions.template.md`, replaced the text above the table with the
 - Flags raised: none blocking. A point for the human: `sys.dont_write_bytecode` applies to the whole process, so anything that imports a script as a module (today, only the test suite) also stops writing bytecode for the rest of that process. It has no effect when the scripts are run from the command line, which is how the skill uses them.
 - Proposed decisions: none.
 - Next recommended slice: S-0007 (tell users what a version number promises). Once a release includes S-0006 and the pinned copy is refreshed, agents no longer need `PYTHONDONTWRITEBYTECODE=1`.
+
+### S-0007
+
+In `README.md`'s "Using this kit" section, added one paragraph directly after the tagged-release paragraph: "Until 1.0, a MINOR version may change a contract: the slice format, the artifact paths, or the scripts' JSON and flags. Pin a tag, and read the release notes before upgrading." (L-011). It is its own paragraph, so no existing line changed.
+
+- Validation: an experiment check (the sentence appears exactly once, as its own paragraph directly after the tagged-release paragraph; the `README.md` diff only adds lines; no other file changed) failed before the edit (count 0) and passed after. The unittest suite passes (72 tests). Inspection was `validated` with `in_scope`, with no warnings. All pinned scripts ran with `PYTHONDONTWRITEBYTECODE=1`.
+- Experiment held: the sentence appears exactly once, directly after the tagged-release paragraph, the diff is two added lines (the sentence and a blank line), and the test suite still passes.
+- Ignored-path warnings: none. The pinned copy predates S-0008, so this note doesn't count toward S-0008's experiment.
+- Flags raised: none. A point for the human: the sentence's list of contracts (slice format, artifact paths, the scripts' JSON and flags) is narrower than L-011's wording. "Flags" is the only one L-011 doesn't name directly. The sentence was used word for word, as the scope gives it.
+- Proposed decisions: none.
+- Next recommended slice: S-0008 (show ignored-path warnings at the review gate).
