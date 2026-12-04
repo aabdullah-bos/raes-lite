@@ -113,6 +113,13 @@ The pipeline file itself is not edited during a slice: acceptance ticks the chec
   - experiment: at least three things an adopter needs to run a slice safely appear only in export-ignored files, and `README.md` contains at least one instruction that is wrong for someone using a release archive, so the answer is a new proposed decision about doc layout rather than small README fixes
   - allowed_paths: docs/decisions.md
 
+- [ ] S-0015 | execution | Make the bootstrap prompt install the whole skill folder
+
+  - scope: in `bootstrap-prompt.md` step 5, replace "installing the skill at `.claude/skills/raes-slice/SKILL.md`" with wording that copies the whole `skills/raes-slice/` folder (`SKILL.md` and `scripts/`) to `.claude/skills/raes-slice/`, matching `adapters/claude-code/README.md:10`. The scripts the skill runs live in `scripts/`, so installing only `SKILL.md` leaves them missing (S-0014)
+  - out_of_scope: every other line of `bootstrap-prompt.md`, `adapters/`, `README.md`, `SKILL.md`, the scripts, the doc layout in L-013, the pinned copy in `.claude/skills/`
+  - experiment: `bootstrap-prompt.md` no longer names `.claude/skills/raes-slice/SKILL.md` as the install target, names the `skills/raes-slice/` folder and its `scripts/`, only step 5 changes, and the test suite still passes
+  - allowed_paths: bootstrap-prompt.md
+
 - [ ] S-0011 | review | Decide how a decision travels into the shipped kit
 
   - question: when an accepted decision in `docs/decisions.md` changes the shipped kit, how is that recorded? Specifically: how an entry marks whether it concerns the kit or only this repo; how it links to the slice and the release that applied it (a column, a new status, or release notes that cite L-IDs); and whether adopters get any form of the kit's design decisions, given that `docs/` is export-ignored (L-006). The status `promoted` already means "an invariant in `AGENTS.md`" (L-009), so it must not be reused for this
