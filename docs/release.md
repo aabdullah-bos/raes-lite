@@ -23,6 +23,8 @@ The contracts are:
 
 At every version, the release notes list every contract change, whether it adds something or breaks something.
 
+`skills/raes-slice/tests/test_contract_snapshot.py` fails when a contract changes. If the change is intended, regenerate the golden file with `cd skills/raes-slice/tests && RAES_UPDATE_CONTRACT=1 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest test_contract_snapshot`, review the diff of `tests/fixtures/contract.json`, decide PATCH or MINOR, and note the change in the slice's handoff note.
+
 ## 1. Work slices (agent and you)
 
 For each slice that goes into the release:
@@ -47,6 +49,10 @@ On an up-to-date `main`:
   ```
 - [ ] The working tree is clean (`git status`).
 - [ ] The version number follows the rules above.
+- [ ] The release notes list every contract change. To find them:
+  ```sh
+  git diff <previous-tag> -- skills/raes-slice/tests/fixtures/contract.json
+  ```
 - [ ] If you want the README's install example to name the new version, update it now in its own commit.
 
 ## 3. Tag and publish (you)

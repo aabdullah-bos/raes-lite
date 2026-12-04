@@ -98,7 +98,7 @@ The pipeline file itself is not edited during a slice: acceptance ticks the chec
   - allowed_paths: skills/raes-slice/tests/**
 
 
-- [ ] S-0013 | execution | Document the contract snapshot in the release checklist
+- [x] S-0013 | execution | Document the contract snapshot in the release checklist
 
   - scope: in `docs/release.md`, under "Versions", add a short paragraph: `skills/raes-slice/tests/test_contract_snapshot.py` fails when a contract changes; if the change is intended, regenerate the golden file with `cd skills/raes-slice/tests && RAES_UPDATE_CONTRACT=1 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest test_contract_snapshot`, review the diff of `tests/fixtures/contract.json`, decide PATCH or MINOR, and note the change in the slice's handoff note. Under "2. Before tagging", add a checklist item: list every contract change in the release notes, using `git diff <previous-tag> -- skills/raes-slice/tests/fixtures/contract.json`
   - out_of_scope: `README.md`, the test and the golden file, the scripts, `SKILL.md`, the pinned copy in `.claude/skills/`
@@ -278,3 +278,14 @@ Maps keyed by data (`repository.files`, `repository.ignored_files`, `slice.field
   - Not covered: the scripts' exit codes, and the `inspection.json` keys that `accept_slice.py` reads as evidence. `docs/release.md` doesn't list either as a contract.
 - Proposed decisions: none.
 - Next recommended slice: S-0011 (decide how a decision travels into the shipped kit). A possible later slice: decide whether exit codes and the evidence keys `accept_slice.py` reads belong in `docs/release.md`'s contract list, and add them to the snapshot if so.
+
+### S-0013
+
+In `docs/release.md`, under "Versions", added a paragraph after the release-notes sentence. It names `skills/raes-slice/tests/test_contract_snapshot.py`, gives the update command (`cd skills/raes-slice/tests && RAES_UPDATE_CONTRACT=1 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest test_contract_snapshot`), and says to review the diff of `tests/fixtures/contract.json`, decide PATCH or MINOR, and note the change in the slice's handoff note. Under "2. Before tagging", added a checklist item after the version-number item: "The release notes list every contract change", with `git diff <previous-tag> -- skills/raes-slice/tests/fixtures/contract.json` in a `sh` block. No other file changed.
+
+- Validation: an experiment check (each required phrase in the "Versions" section, the checklist item with the `git diff` command in "2. Before tagging", and `git status` showing only `docs/release.md`) failed before the edit (6 failures) and passed after. The unittest suite passes (73 tests). Inspection was `validated` with `in_scope`, with no warnings. All pinned scripts ran with `PYTHONDONTWRITEBYTECODE=1`.
+- Experiment held: `docs/release.md` names the test, the update command and the golden-file diff, the Before-tagging list has the new item, no other file changed, and the test suite still passes.
+- Ignored-path warnings: none. The pinned v0.1.0 inspector predates S-0003 and can't produce them, so this slice doesn't count toward S-0008's experiment. `git status --porcelain --ignored` showed only `docs/release.md` at acceptance.
+- Flags raised: none. A point for the human: the golden file was added after v0.1.0, so the first `git diff v0.1.0 -- …contract.json` shows the whole file as new rather than a list of changes. For that release, list the contract changes from the handoff notes of S-0003 (the `ignored_files` map and `IGNORED_PATH_CHANGED`) and S-0010 instead. The checklist wording was kept as the scope gives it.
+- Proposed decisions: none.
+- Next recommended slice: S-0011 (decide how a decision travels into the shipped kit).
