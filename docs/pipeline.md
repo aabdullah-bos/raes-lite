@@ -105,7 +105,7 @@ The pipeline file itself is not edited during a slice: acceptance ticks the chec
   - experiment: `docs/release.md` names the test, the update command and the golden-file diff, the Before-tagging list has the new item, no other file changes, and the test suite still passes
   - allowed_paths: docs/release.md
 
-- [ ] S-0014 | review | Decide what the shipped kit documents for users, and where
+- [x] S-0014 | review | Decide what the shipped kit documents for users, and where
 
   - question: which audiences does `README.md` serve today, what do adopters need to know that only export-ignored files say (for example git expectations from L-012, `VALIDATION_STATE_STALE` causes, the review gate, upgrading and release notes), where should user docs live in the release archive given that `docs/` is export-ignored, where should developer-only material (roadmap, how to run the tests) go, and what release step keeps user docs current (a checklist item, a shipped changelog, generated docs, or a test)?
   - scope: read-only inspection of `README.md`, `bootstrap-prompt.md`, `templates/`, `adapters/`, `skills/raes-slice/SKILL.md`, `.gitattributes`, `docs/release.md`, `docs/decisions.md`, the handoff notes in `docs/pipeline.md`, and the contents of `git archive` for the latest tag; propose a decision, and name the follow-up execution slices
@@ -297,3 +297,44 @@ In `docs/release.md`, under "Versions", added a paragraph after the release-note
 - Flags raised: none. A point for the human: the golden file was added after v0.1.0, so the first `git diff v0.1.0 -- …contract.json` shows the whole file as new rather than a list of changes. For that release, list the contract changes from the handoff notes of S-0003 (the `ignored_files` map and `IGNORED_PATH_CHANGED`) and S-0010 instead. The checklist wording was kept as the scope gives it.
 - Proposed decisions: none.
 - Next recommended slice: S-0011 (decide how a decision travels into the shipped kit).
+
+### S-0014
+
+Answered what the shipped kit should document for users, and where, and appended proposed decision L-013 to `docs/decisions.md`. No other file changed. L-013 stays `proposed`. At the review gate the human confirmed the slice, and was told that confirming it doesn't accept L-013.
+
+Findings:
+- **Who `README.md` serves:** three audiences, plus agents. Lines 1–131 are the reasoning behind the kit, for adopters weighing it. Lines 118–148 are layout and install, for users. Lines 150–159 are the roadmap and test instructions, for kit developers. `bootstrap-prompt.md:3` also sends the agent to the README for the principles and slice contract, so any restructure has to keep those there or update the bootstrap.
+- **Adopter-critical facts that exist only in export-ignored files:**
+  - the git rules (L-012)
+  - Python 3.10 or later (L-007). Shipped files say only "python3".
+  - the upgrade steps (`docs/release.md` step 5)
+  - the contract list (`docs/release.md:11-16`; `README.md:137` names part of it)
+  - the causes of `VALIDATION_STATE_STALE` (handoff notes only)
+  - release notes: none ship. `README.md:137` says to read them, and `gh release create` is optional (`docs/release.md:67`).
+- **Wrong for someone using a release archive:**
+  - `README.md:156` says to run the tests, which `.gitattributes` leaves out.
+  - `README.md:152` links to the decision log on `main`, not the installed version.
+  - `bootstrap-prompt.md:14` installs only `.claude/skills/raes-slice/SKILL.md`, while `adapters/claude-code/README.md:10` copies the whole folder, which the scripts need. Followed literally, the bootstrap gives an install without scripts.
+- **Where docs are read:** after install, the adopter's repo holds only `AGENTS.md`, `docs/`, `CLAUDE.md` and `.claude/skills/raes-slice/`. The README and anything else at the kit's root stay wherever the kit was extracted. This is why L-013 puts the docs people need while running a slice inside `skills/raes-slice/`.
+- **The v0.1.0 archive** has 23 entries, the same as the archive of `HEAD`.
+
+- Validation: `validation.json` recorded the slice's own checks:
+  - `git status --porcelain --ignored` showed only `docs/decisions.md`
+  - the decision-log diff removed no lines (L-010)
+  - the v0.1.0 and `HEAD` archive listings ran
+  - searches of the extracted archive for each topic ran
+  - every planned read ran
+
+  Inspection was `validated` with `in_scope`. The only warning was `RAES_ARTIFACT_CHANGED` for `docs/decisions.md`, which is expected. Finding: the unittest suite passes (73 tests).
+- Experiment held: five adopter-critical facts live only in export-ignored files (at least three were predicted), and `README.md:156` is wrong for archive users. Caveat: the agent knew about `README.md:156` and the export-ignored upgrade steps before writing the experiment, so that half was not a blind prediction. The Python 3.10 gap and the bootstrap mismatch were new.
+- Ignored-path warnings: none. The pinned v0.1.0 inspector predates S-0003 and can't produce them.
+- Flags raised: none blocking. `git tag --list` is denied by the local permission settings, so the latest tag came from `git describe --tags --abbrev=0` (`v0.1.0`, which matches the pinned `VERSION`).
+- Proposed decisions: L-013 (shipped docs split by where they're read). The open choice for the human is where the docs for running slices go: inside `skills/raes-slice/` (recommended) or a top-level `guide/` folder.
+- Effect on queued slices: if L-013 is accepted, S-0012's README paragraph about git should move to the skill's reference file. That needs a human edit to S-0012's scope.
+- Next recommended slices:
+  1. S-0011 (decide how a decision travels into the shipped kit), as queued.
+  2. New execution slices to queue:
+     - make `bootstrap-prompt.md:14` install the whole skill folder. This one doesn't depend on L-013.
+     - once L-013 is accepted, add `skills/raes-slice/reference.md` (Python 3.10, causes of stale-state blocks, upgrading)
+     - add a shipped `CHANGELOG.md` and the two release-checklist items
+     - fix `README.md` for archive users, and move the developer sections to an export-ignored `CONTRIBUTING.md`
