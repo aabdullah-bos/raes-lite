@@ -82,7 +82,7 @@ The pipeline file itself is not edited during a slice: acceptance ticks the chec
   - experiment: `SKILL.md` names `IGNORED_PATH_CHANGED` in step 5, and the first S-0004 or later slice run after the pinned copy is refreshed lists ignored-path warnings (or says there are none) at the top of its review summary. The test suite still passes
   - allowed_paths: skills/raes-slice/SKILL.md
 
-- [ ] S-0009 | review | Settle what the kit expects of the local git repository
+- [x] S-0009 | review | Settle what the kit expects of the local git repository
 
   - question: what does RAES Lite assume about git around a slice: which branch a slice starts from, whether the tree must be clean or committed before baseline and after acceptance, who commits (agent or human) and when, and how pushes and PRs fit, given that AGENTS.md forbids pushing? Where does the kit state this today, and where is it silent?
   - scope: read-only inspection of README.md, skills/raes-slice/SKILL.md, the scripts, templates/, AGENTS.md and git history (including how S-0001 to S-0006 were actually branched and merged); propose a decision
@@ -208,3 +208,24 @@ In `skills/raes-slice/SKILL.md`, step 5 (Review gate and acceptance) now starts 
   - The experiment's wording, "the first S-0004 or later slice", is stale, because S-0004 to S-0007 ran before this change. The human chose to read it as the first slice run after the pinned copy is refreshed.
 - Proposed decisions: none.
 - Next recommended slice: S-0009 (settle what the kit expects of the local git repository). If a release and a refresh of the pinned copy happen first, S-0009's summary also tests this slice's experiment.
+
+### S-0009
+
+Answered what RAES Lite assumes about git around a slice, and appended proposed decision L-012 to `docs/decisions.md`. The human agreed with its guidelines at the review gate. No other file changed.
+
+Findings:
+- **Branch:** the shipped kit says nothing. The closest it comes is `README.md:101` ("work on a branch"), and that is only for infrastructure work. This repo's flow is written only in `docs/release.md:29-37`, which is export-ignored: the human queues the slice on `main`, creates a `<slice-id>-<short-name>` branch, and commits, pushes and opens the PR after acceptance. In practice, S-0001 to S-0008 each went through a branch and PR, except S-0004, which was committed straight to `main` (`9839755`). Queue commits landed sometimes on `main` (`04cdd02`) and sometimes on slice branches (`d31da7b`, `ce73402`), although `docs/release.md` step 1 says `main`.
+- **Clean or committed tree:** the kit says nothing, and the scripts require neither. Dirty state at baseline is recorded as `pre_existing_conditions` and doesn't block; only changes after the baseline count. After acceptance the tree is always dirty: the slice's changes, the ticked checkbox and the handoff note.
+- **Fingerprint trap:** the inspection fingerprint includes `git_head` and `git_status`, so staging, committing or switching branches between inspection and acceptance blocks acceptance with `VALIDATION_STATE_STALE`. Inspection itself compares file contents, not `HEAD`, so a commit made before inspection still shows the change.
+- **Who commits, push and PR:** the kit says nothing. `AGENTS.md` and `.claude/settings.json` in this repo forbid pushing and tagging, but not committing. The shipped AGENTS template and `settings.example.json` have no rule against pushing. Every commit has the human as author, and slice commits carry a Claude co-author trailer.
+
+- Validation: `validation.json` recorded the slice's own checks: `git status --porcelain` showing only `docs/decisions.md`; the searches of the kit docs, scripts and history; and a throwaway-repo probe with the pinned scripts. The probe showed three things: (A) `git add` after inspection makes acceptance fail with `VALIDATION_STATE_STALE`; (B) a commit between baseline and inspection still reports the file as modified; (C) an untracked file present before baseline is recorded and doesn't block. Inspection was `validated` with `in_scope`. The only warning was `RAES_ARTIFACT_CHANGED` for `docs/decisions.md`, which is expected. Finding: the unittest suite passes (72 tests).
+- Experiment partly held. The shipped kit does say nothing about branches or commits, and the answer is a new proposed decision (L-012). But "the scripts only check working-tree state" was wrong: the fingerprint also covers `HEAD` and the staging area.
+- Acceptance: the first attempt failed with `VALIDATION_STATE_STALE` because `docs/.decisions.md.swp` appeared after inspection while the human had the file open in vim. After vim was closed, inspection and acceptance were rerun with the same `validation.json`, and the slice was accepted. A vim swap file is the likely cause of the unexplained stale block in S-0005, but that isn't confirmed.
+- Ignored-path warnings: none. The pinned v0.1.0 inspector predates S-0003 and can't produce them, so this slice doesn't count toward S-0008's experiment.
+- Flags raised: none blocking. At the review gate the human asked two questions (below). In the dry run the agent said the untracked `docs/.pipeline.md.swp` would block inspection. That was wrong: a file present before baseline only blocks if it changes during the slice. The human removed it anyway.
+- Proposed decisions: L-012 (git around a slice).
+- Proposed `AGENTS.md` change (the human will make it), under Unknowns: "**U9: Decision log and pipeline size.** Agents read `docs/decisions.md` (about 7 KB) and `docs/pipeline.md` (about 26 KB, mostly handoff notes) in full every slice. None yet: revisit when either passes about 20k tokens, or an agent misses a decision. Options: a short index with per-decision detail files, archiving superseded rows (needs a decision superseding L-010), or preflight returning only active entries (a script contract change)."
+- Next recommended slices:
+  1. A review slice to decide how a decision travels into the shipped kit: how an entry marks "kit" or "this repo only", how it links to the slice and release that applied it (a column, a new status, or release notes that cite L-IDs), and whether adopters get any form of the kit's decision record (`docs/` is export-ignored; see L-006). The status `promoted` already means "an invariant in `AGENTS.md`", so it shouldn't be reused.
+  2. Then, once L-012 is accepted, an execution slice that applies it to the kit (README, `SKILL.md`, and "no pushing" in the AGENTS template's Forbidden list), as the first decision promoted the new way.
