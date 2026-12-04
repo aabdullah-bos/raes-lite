@@ -105,6 +105,14 @@ The pipeline file itself is not edited during a slice: acceptance ticks the chec
   - experiment: `docs/release.md` names the test, the update command and the golden-file diff, the Before-tagging list has the new item, no other file changes, and the test suite still passes
   - allowed_paths: docs/release.md
 
+- [ ] S-0014 | review | Decide what the shipped kit documents for users, and where
+
+  - question: which audiences does `README.md` serve today, what do adopters need to know that only export-ignored files say (for example git expectations from L-012, `VALIDATION_STATE_STALE` causes, the review gate, upgrading and release notes), where should user docs live in the release archive given that `docs/` is export-ignored, where should developer-only material (roadmap, how to run the tests) go, and what release step keeps user docs current (a checklist item, a shipped changelog, generated docs, or a test)?
+  - scope: read-only inspection of `README.md`, `bootstrap-prompt.md`, `templates/`, `adapters/`, `skills/raes-slice/SKILL.md`, `.gitattributes`, `docs/release.md`, `docs/decisions.md`, the handoff notes in `docs/pipeline.md`, and the contents of `git archive` for the latest tag; propose a decision, and name the follow-up execution slices
+  - out_of_scope: writing or moving any documentation, changing `README.md`, `docs/release.md`, `.gitattributes`, the templates, the scripts, `SKILL.md` or `AGENTS.md`; changing any status or existing entry in the decision log
+  - experiment: at least three things an adopter needs to run a slice safely appear only in export-ignored files, and `README.md` contains at least one instruction that is wrong for someone using a release archive, so the answer is a new proposed decision about doc layout rather than small README fixes
+  - allowed_paths: docs/decisions.md
+
 - [ ] S-0011 | review | Decide how a decision travels into the shipped kit
 
   - question: when an accepted decision in `docs/decisions.md` changes the shipped kit, how is that recorded? Specifically: how an entry marks whether it concerns the kit or only this repo; how it links to the slice and the release that applied it (a column, a new status, or release notes that cite L-IDs); and whether adopters get any form of the kit's design decisions, given that `docs/` is export-ignored (L-006). The status `promoted` already means "an invariant in `AGENTS.md`" (L-009), so it must not be reused for this
