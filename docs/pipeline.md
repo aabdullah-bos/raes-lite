@@ -97,6 +97,21 @@ The pipeline file itself is not edited during a slice: acceptance ticks the chec
   - experiment: the new test passes on the current scripts. In a scratch copy, renaming a JSON key, removing a flag or adding a warning code each makes it fail with a diff naming that item. All existing tests still pass
   - allowed_paths: skills/raes-slice/tests/**
 
+- [ ] S-0011 | review | Decide how a decision travels into the shipped kit
+
+  - question: when an accepted decision in `docs/decisions.md` changes the shipped kit, how is that recorded? Specifically: how an entry marks whether it concerns the kit or only this repo; how it links to the slice and the release that applied it (a column, a new status, or release notes that cite L-IDs); and whether adopters get any form of the kit's design decisions, given that `docs/` is export-ignored (L-006). The status `promoted` already means "an invariant in `AGENTS.md`" (L-009), so it must not be reused for this
+  - scope: read-only inspection of `docs/decisions.md`, `docs/release.md`, `README.md`, `templates/decisions.template.md`, `.gitattributes` and git history, including how S-0002, S-0005 and S-0007 applied L-001 to L-005, L-009 and L-011; propose a decision
+  - out_of_scope: changing any status or existing entry in the decision log, the templates, `README.md`, `docs/release.md`, the scripts, `AGENTS.md`
+  - experiment: at least one accepted decision (L-009 or L-011) can't be traced from the log alone to the slice and release that shipped it, so the answer needs a new proposed decision and not just a rule for wording entries
+  - allowed_paths: docs/decisions.md
+
+- [ ] S-0012 | execution | Tell adopters what the kit expects of git
+
+  - scope: apply L-012 to the shipped kit, once L-012 is accepted and S-0011 has settled how the change is recorded. In `skills/raes-slice/SKILL.md`, state that the human starts the slice on its own branch before preflight, that nothing is staged, committed or switched between inspection and acceptance (and why: the fingerprint covers `HEAD` and the index), and that the slice's changes, the ticked checkbox and the handoff note go into one commit after step 6, which the agent makes only when the human asks. In `README.md`, add a short paragraph with the same expectations. In `templates/AGENTS.template.md`, add "No pushing, and no creating or moving git tags." to the Forbidden list
+  - out_of_scope: the scripts and their JSON output, `adapters/` (including `settings.example.json`), `bootstrap-prompt.md`, `docs/release.md`, every other step of `SKILL.md`, the pinned copy in `.claude/skills/`
+  - experiment: each of L-012's five points appears in `SKILL.md`, the README paragraph names the branch, the inspection-to-acceptance freeze and the single commit, the template's Forbidden list includes no pushing, and the test suite still passes
+  - allowed_paths: skills/raes-slice/SKILL.md, README.md, templates/AGENTS.template.md
+
 ## Handoff Notes
 
 ### S-0000
