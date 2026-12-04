@@ -97,6 +97,14 @@ The pipeline file itself is not edited during a slice: acceptance ticks the chec
   - experiment: the new test passes on the current scripts. In a scratch copy, renaming a JSON key, removing a flag or adding a warning code each makes it fail with a diff naming that item. All existing tests still pass
   - allowed_paths: skills/raes-slice/tests/**
 
+
+- [ ] S-0013 | execution | Document the contract snapshot in the release checklist
+
+  - scope: in `docs/release.md`, under "Versions", add a short paragraph: `skills/raes-slice/tests/test_contract_snapshot.py` fails when a contract changes; if the change is intended, regenerate the golden file with `cd skills/raes-slice/tests && RAES_UPDATE_CONTRACT=1 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest test_contract_snapshot`, review the diff of `tests/fixtures/contract.json`, decide PATCH or MINOR, and note the change in the slice's handoff note. Under "2. Before tagging", add a checklist item: list every contract change in the release notes, using `git diff <previous-tag> -- skills/raes-slice/tests/fixtures/contract.json`
+  - out_of_scope: `README.md`, the test and the golden file, the scripts, `SKILL.md`, the pinned copy in `.claude/skills/`
+  - experiment: `docs/release.md` names the test, the update command and the golden-file diff, the Before-tagging list has the new item, no other file changes, and the test suite still passes
+  - allowed_paths: docs/release.md
+
 - [ ] S-0011 | review | Decide how a decision travels into the shipped kit
 
   - question: when an accepted decision in `docs/decisions.md` changes the shipped kit, how is that recorded? Specifically: how an entry marks whether it concerns the kit or only this repo; how it links to the slice and the release that applied it (a column, a new status, or release notes that cite L-IDs); and whether adopters get any form of the kit's design decisions, given that `docs/` is export-ignored (L-006). The status `promoted` already means "an invariant in `AGENTS.md`" (L-009), so it must not be reused for this
@@ -111,6 +119,7 @@ The pipeline file itself is not edited during a slice: acceptance ticks the chec
   - out_of_scope: the scripts and their JSON output, `adapters/` (including `settings.example.json`), `bootstrap-prompt.md`, `docs/release.md`, every other step of `SKILL.md`, the pinned copy in `.claude/skills/`
   - experiment: each of L-012's five points appears in `SKILL.md`, the README paragraph names the branch, the inspection-to-acceptance freeze and the single commit, the template's Forbidden list includes no pushing, and the test suite still passes
   - allowed_paths: skills/raes-slice/SKILL.md, README.md, templates/AGENTS.template.md
+
 
 ## Handoff Notes
 
