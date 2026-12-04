@@ -58,7 +58,7 @@ python3 <skill-dir>/scripts/inspect_result.py inspect --project-root <root> \
 The slice's `allowed_paths` are applied automatically, and `--allowed-path` adds more. Review the reported changes and warnings against the slice's scope, then rerun with `--scope-decision in_scope` or `out_of_scope`. Statuses: `validated`, `ready_for_review`, `implemented_but_not_validated`, `blocked`.
 
 ## 5. Review gate and acceptance
-Show a short summary with the riskiest change or open question first, plus the inspection status. Ask the human to confirm completion (yes or no). Only after an explicit yes, and only when the status is `validated`:
+Show a short summary. Start by listing every `IGNORED_PATH_CHANGED` warning from inspection, with its path, or say plainly that there are none: these are the only sign that the slice wrote to a gitignored file such as `.env`, and `git diff` never shows them. Then give the riskiest change or open question, plus the inspection status. Ask the human to confirm completion (yes or no). Only after an explicit yes, and only when the status is `validated`:
 ```sh
 python3 <skill-dir>/scripts/accept_slice.py --project-root <root> --evidence-json "$S/inspection.json" --slice-id <id>
 ```

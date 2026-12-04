@@ -75,7 +75,7 @@ The pipeline file itself is not edited during a slice: acceptance ticks the chec
   - experiment: the sentence appears exactly once in `README.md`, directly after the tagged-release paragraph, no other line of the README changes, and the test suite still passes
   - allowed_paths: README.md
 
-- [ ] S-0008 | execution | Show ignored-path warnings at the review gate
+- [x] S-0008 | execution | Show ignored-path warnings at the review gate
 
   - scope: in `skills/raes-slice/SKILL.md`, step 5 (Review gate and acceptance), require the summary to list every `IGNORED_PATH_CHANGED` warning from inspection, with its path, before anything else, and to say plainly when there are none. These are the only signal that a slice wrote to a gitignored file such as `.env`, and `git diff` never shows them (S-0003)
   - out_of_scope: the scripts and their JSON output, every other step of `SKILL.md`, the other warning codes, the pinned copy in `.claude/skills/`
@@ -195,3 +195,16 @@ In `README.md`'s "Using this kit" section, added one paragraph directly after th
 - Flags raised: none. A point for the human: the sentence's list of contracts (slice format, artifact paths, the scripts' JSON and flags) is narrower than L-011's wording. "Flags" is the only one L-011 doesn't name directly. The sentence was used word for word, as the scope gives it.
 - Proposed decisions: none.
 - Next recommended slice: S-0008 (show ignored-path warnings at the review gate).
+
+### S-0008
+
+In `skills/raes-slice/SKILL.md`, step 5 (Review gate and acceptance) now starts the summary with every `IGNORED_PATH_CHANGED` warning from inspection, with its path, or a plain statement that there are none. It gives the reason: these warnings are the only sign that a slice wrote to a gitignored file such as `.env`, and `git diff` never shows them. The riskiest change or open question and the inspection status follow. No other step and no script changed.
+
+- Validation: an experiment check (step 5 names `IGNORED_PATH_CHANGED` and covers the no-warnings case, the diff stays inside step 5, no other file changes) failed before the edit (2 failures) and passed after. The unittest suite passes (72 tests). Inspection was `validated` with `in_scope`, with no warnings. All pinned scripts ran with `PYTHONDONTWRITEBYTECODE=1`.
+- Experiment: partly checked. `SKILL.md` names `IGNORED_PATH_CHANGED` in step 5, and the test suite still passes. The rest, a review summary that leads with ignored-path warnings, can only be seen in the first slice run after the next release refreshes the pinned copy (S-0009 or later), as the human decided.
+- Ignored-path warnings: none. The pinned v0.1.0 inspector predates S-0003 and can't emit them. `git status --porcelain --ignored` was empty before and after.
+- Flags raised (both settled by the human before the edit):
+  - Order: step 5 used to put the riskiest change first, and the slice puts ignored-path warnings before anything else. The human chose ignored-path warnings first, then the riskiest change or open question, then the inspection status.
+  - The experiment's wording, "the first S-0004 or later slice", is stale, because S-0004 to S-0007 ran before this change. The human chose to read it as the first slice run after the pinned copy is refreshed.
+- Proposed decisions: none.
+- Next recommended slice: S-0009 (settle what the kit expects of the local git repository). If a release and a refresh of the pinned copy happen first, S-0009's summary also tests this slice's experiment.
