@@ -90,7 +90,7 @@ The pipeline file itself is not edited during a slice: acceptance ticks the chec
   - experiment: the kit says nothing about branches or commits, and the scripts only check working-tree state, so the answer is a new proposed decision rather than a pointer to existing text
   - allowed_paths: docs/decisions.md
 
-- [ ] S-0010 | execution | Fail the tests when a script contract changes
+- [x] S-0010 | execution | Fail the tests when a script contract changes
 
   - scope: add `skills/raes-slice/tests/test_contract_snapshot.py` and a golden file `skills/raes-slice/tests/fixtures/contract.json` recording the scripts' contracts as listed in `docs/release.md`: the slice declaration format and body field names, the lite artifact paths, every script's subcommands and flags (taken from its argparse parser), the JSON keys each script writes (gathered by running it against the existing fixtures, nested keys included), the keys `inspect_result.py` reads from `validation.json`, every warning, error and status code, and `SCHEMA_VERSION` and `SUPPORTED_CONTRACT_VERSION`. The test rebuilds the snapshot from the current scripts and fails with a readable diff when it differs from the golden file. Write the test first, against a golden file that leaves out one known flag, and watch it fail
   - out_of_scope: the scripts and their behavior, `SKILL.md`, `docs/release.md`, the archive contents contract (`.gitattributes`), any check that compares two git tags, the pinned copy in `.claude/skills/`
@@ -244,3 +244,28 @@ Findings:
 - Next recommended slices:
   1. A review slice to decide how a decision travels into the shipped kit: how an entry marks "kit" or "this repo only", how it links to the slice and release that applied it (a column, a new status, or release notes that cite L-IDs), and whether adopters get any form of the kit's decision record (`docs/` is export-ignored; see L-006). The status `promoted` already means "an invariant in `AGENTS.md`", so it shouldn't be reused.
   2. Then, once L-012 is accepted, an execution slice that applies it to the kit (README, `SKILL.md`, and "no pushing" in the AGENTS template's Forbidden list), as the first decision promoted the new way.
+
+### S-0010
+
+Added `skills/raes-slice/tests/test_contract_snapshot.py` and the golden file `skills/raes-slice/tests/fixtures/contract.json`. The test rebuilds a snapshot of the contracts listed in `docs/release.md` and fails with a unified diff when it differs from the golden file. The snapshot covers:
+- each script's flags and subcommands, from `build_parser()`
+- error codes, warning codes (`"code": "X"` dict literals) and result statuses, read from the script source
+- the keys `_normalize_validation` reads from `validation.json`
+- the slice declaration and body-field patterns, the body field names, the slice types and the backlog headings
+- the lite artifact paths
+- `SCHEMA_VERSION` and `SUPPORTED_CONTRACT_VERSION`
+- the JSON key paths each script prints, nested keys included, collected from 10 runs on temporary copies of the fixtures (preflight ready in both layouts and blocked; baseline; inspect validated, with an invalid baseline, and with unreadable input; accept accepted, blocked, and with unreadable evidence)
+
+Maps keyed by data (`repository.files`, `repository.ignored_files`, `slice.fields`) are recorded as `*`. At the human's request, the test has an update mode: `RAES_UPDATE_CONTRACT=1` rewrites the golden file. The failure message names it and says to list the change in the release notes. No script changed.
+
+- Validation: against a golden file missing `--allowed-path`, the test failed with a diff adding `--allowed-path`. After the golden file was regenerated with the update mode, it passed. The full unittest suite passes (73 tests: 72 existing plus 1 new). Inspection was `validated` with `in_scope`, with no warnings. All pinned scripts ran with `PYTHONDONTWRITEBYTECODE=1`.
+- Experiment held: in scratch copies outside the repo, each change failed the test with a diff naming it. Renaming `pending_count` to `pending` in `preflight.py` showed `pipeline.pending_count` → `pipeline.pending`, removing `--allowed-path` showed that flag, and adding a `NEW_TEST_WARNING` warning showed that code. All existing tests still pass.
+- Ignored-path warnings: none. The pinned v0.1.0 inspector predates S-0003 and can't produce them, so this slice doesn't count toward S-0008's experiment.
+- Flags raised (settled by the human before the slice): the human worried that a golden snapshot would slow down rapid iteration. They chose to keep the slice as written, with the update mode, so an intended contract change costs one command and a diff review. At baseline, codes and `validation.json` keys were taken from the source rather than only from the fixture runs, as recommended in the dry run.
+- Limits, for the human:
+  - The `errors[]` key lists come only from errors the fixture runs produce. Keys that appear only on rarer errors (`fix`, `declared_contract_version`, `supported_contract_version`) aren't in the snapshot. New error codes are still caught, because codes come from the source.
+  - Any `UPPER_SNAKE` string literal in a script counts as an error code. A new constant of that shape that isn't a code fails the test until the golden file is regenerated.
+  - Flag entries record argparse class names (`_StoreAction`, `_AppendAction`), which are private to Python but long stable.
+  - Not covered: the scripts' exit codes, and the `inspection.json` keys that `accept_slice.py` reads as evidence. `docs/release.md` doesn't list either as a contract.
+- Proposed decisions: none.
+- Next recommended slice: S-0011 (decide how a decision travels into the shipped kit). A possible later slice: decide whether exit codes and the evidence keys `accept_slice.py` reads belong in `docs/release.md`'s contract list, and add them to the snapshot if so.
