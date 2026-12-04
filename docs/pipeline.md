@@ -113,7 +113,7 @@ The pipeline file itself is not edited during a slice: acceptance ticks the chec
   - experiment: at least three things an adopter needs to run a slice safely appear only in export-ignored files, and `README.md` contains at least one instruction that is wrong for someone using a release archive, so the answer is a new proposed decision about doc layout rather than small README fixes
   - allowed_paths: docs/decisions.md
 
-- [ ] S-0015 | execution | Make the bootstrap prompt install the whole skill folder
+- [x] S-0015 | execution | Make the bootstrap prompt install the whole skill folder
 
   - scope: in `bootstrap-prompt.md` step 5, replace "installing the skill at `.claude/skills/raes-slice/SKILL.md`" with wording that copies the whole `skills/raes-slice/` folder (`SKILL.md` and `scripts/`) to `.claude/skills/raes-slice/`, matching `adapters/claude-code/README.md:10`. The scripts the skill runs live in `scripts/`, so installing only `SKILL.md` leaves them missing (S-0014)
   - out_of_scope: every other line of `bootstrap-prompt.md`, `adapters/`, `README.md`, `SKILL.md`, the scripts, the doc layout in L-013, the pinned copy in `.claude/skills/`
@@ -345,3 +345,14 @@ Findings:
      - once L-013 is accepted, add `skills/raes-slice/reference.md` (Python 3.10, causes of stale-state blocks, upgrading)
      - add a shipped `CHANGELOG.md` and the two release-checklist items
      - fix `README.md` for archive users, and move the developer sections to an export-ignored `CONTRIBUTING.md`
+
+### S-0015
+
+In `bootstrap-prompt.md` step 5 (line 14), replaced "installing the skill at `.claude/skills/raes-slice/SKILL.md`" with "copying the whole `skills/raes-slice/` folder (`SKILL.md` and `scripts/`) to `.claude/skills/raes-slice/`", matching `adapters/claude-code/README.md:10`. Followed literally, the bootstrap now installs the scripts the skill runs. No other line or file changed.
+
+- Validation: an experiment check (step 5 doesn't name `.claude/skills/raes-slice/SKILL.md`, and does name `skills/raes-slice/`, `scripts/` and `.claude/skills/raes-slice/`; the diff is one hunk at line 14; `git status --porcelain --ignored` shows only `bootstrap-prompt.md`) failed before the edit (6 failures) and passed after. The first run after the edit failed on a bug in the check itself: it compared the git hunk header exactly, and git adds context text to the header. It was fixed to compare only the line ranges. The unittest suite passes (73 tests). Inspection was `validated` with `in_scope`, with no warnings. All pinned scripts ran with `PYTHONDONTWRITEBYTECODE=1`.
+- Experiment held: `bootstrap-prompt.md` no longer names `.claude/skills/raes-slice/SKILL.md` as the install target, it names the `skills/raes-slice/` folder and its `scripts/`, only step 5 changed, and the test suite still passes.
+- Ignored-path warnings: none. The pinned v0.1.0 inspector predates S-0003 and can't produce them. `git status --porcelain --ignored` showed only `bootstrap-prompt.md` before acceptance.
+- Flags raised: none. A point for the human: "the whole `skills/raes-slice/` folder" includes `tests/` when it's copied from a git checkout, but not from a release archive, where `tests/` is export-ignored. The adapter README has the same ambiguity. The wording was kept parallel to it, inside the slice's scope. If L-013 is accepted, the skill's reference file or install notes could say that `tests/` isn't needed.
+- Proposed decisions: none.
+- Next recommended slice: S-0011 (decide how a decision travels into the shipped kit), as queued.
