@@ -1,0 +1,428 @@
+{
+  "cli": {
+    "accept_slice.py": {
+      "flags": {
+        "--evidence-json": {
+          "action": "_StoreAction",
+          "choices": null,
+          "default": null,
+          "required": true
+        },
+        "--project-root": {
+          "action": "_StoreAction",
+          "choices": null,
+          "default": ".",
+          "required": false
+        },
+        "--slice-id": {
+          "action": "_StoreAction",
+          "choices": null,
+          "default": null,
+          "required": true
+        }
+      }
+    },
+    "inspect_result.py": {
+      "flags": {},
+      "subcommands": {
+        "baseline": {
+          "flags": {
+            "--project-root": {
+              "action": "_StoreAction",
+              "choices": null,
+              "default": ".",
+              "required": false
+            }
+          }
+        },
+        "inspect": {
+          "flags": {
+            "--allowed-path": {
+              "action": "_AppendAction",
+              "choices": null,
+              "default": [],
+              "required": false
+            },
+            "--baseline-json": {
+              "action": "_StoreAction",
+              "choices": null,
+              "default": null,
+              "required": true
+            },
+            "--preflight-json": {
+              "action": "_StoreAction",
+              "choices": null,
+              "default": null,
+              "required": true
+            },
+            "--project-root": {
+              "action": "_StoreAction",
+              "choices": null,
+              "default": ".",
+              "required": false
+            },
+            "--scope-decision": {
+              "action": "_StoreAction",
+              "choices": [
+                "unreviewed",
+                "in_scope",
+                "out_of_scope"
+              ],
+              "default": "unreviewed",
+              "required": false
+            },
+            "--validation-json": {
+              "action": "_StoreAction",
+              "choices": null,
+              "default": null,
+              "required": true
+            }
+          }
+        }
+      }
+    },
+    "preflight.py": {
+      "flags": {
+        "--project-root": {
+          "action": "_StoreAction",
+          "choices": null,
+          "default": ".",
+          "required": false
+        }
+      }
+    }
+  },
+  "codes": {
+    "accept_slice.py": {
+      "errors": [
+        "ATOMIC_WRITE_FAILED",
+        "EVIDENCE_NOT_VALIDATED",
+        "EVIDENCE_PROJECT_MISMATCH",
+        "EVIDENCE_SLICE_MISMATCH",
+        "INVALID_ACCEPTANCE_EVIDENCE",
+        "PIPELINE_NOT_READABLE",
+        "PIPELINE_PATH_ESCAPES_PROJECT",
+        "SCOPE_NOT_CONFIRMED",
+        "TARGET_ALREADY_ACCEPTED",
+        "TARGET_DECLARATION_STALE",
+        "TARGET_NOT_FIRST_UNCHECKED",
+        "TARGET_SLICE_NOT_FOUND",
+        "VALIDATED_SLICE_CHANGED",
+        "VALIDATION_STATE_STALE"
+      ],
+      "statuses": [
+        "accepted",
+        "blocked"
+      ],
+      "warnings": []
+    },
+    "inspect_result.py": {
+      "errors": [
+        "GIT_COMMAND_FAILED",
+        "INVALID_BASELINE",
+        "INVALID_JSON_INPUT",
+        "INVALID_PREFLIGHT_EVIDENCE",
+        "INVALID_SCOPE_DECISION",
+        "INVALID_VALIDATION_EVIDENCE",
+        "PIPELINE_CHANGED_BEFORE_ACCEPTANCE",
+        "PIPELINE_NOT_READABLE_AFTER_SLICE",
+        "PROJECT_OUTSIDE_GIT_ROOT",
+        "REVIEW_SLICE_CHANGED_UNPERMITTED_PATH",
+        "SCOPE_REVIEW_FAILED",
+        "SELECTED_SLICE_CHANGED",
+        "VALIDATION_EVIDENCE_MISSING",
+        "VALIDATION_FAILED",
+        "VALIDATION_UNAVAILABLE",
+        "VERSION_CONTROL_CHANGED_DURING_SLICE"
+      ],
+      "statuses": [
+        "baseline",
+        "blocked",
+        "implemented_but_not_validated",
+        "ready_for_review",
+        "validated"
+      ],
+      "warnings": [
+        "IGNORED_PATH_CHANGED",
+        "RAES_ARTIFACT_CHANGED",
+        "UNEXPLAINED_CHANGE"
+      ]
+    },
+    "preflight.py": {
+      "errors": [
+        "ALLOWED_PATH_ESCAPES_PROJECT",
+        "AMBIGUOUS_SLICE_BACKLOG",
+        "ARTIFACT_NOT_READABLE",
+        "ARTIFACT_NOT_REGULAR_FILE",
+        "ARTIFACT_PATH_ESCAPES_PROJECT",
+        "CONFIG_NOT_READABLE",
+        "DUPLICATE_SLICE_FIELD",
+        "DUPLICATE_SLICE_ID",
+        "INVALID_ALLOWED_PATHS",
+        "INVALID_CONFIG_SCHEMA",
+        "INVALID_PROJECT_ROOT",
+        "INVALID_SLICE_ID",
+        "MALFORMED_CONFIG",
+        "MALFORMED_SLICE_DECLARATION",
+        "MISSING_ARTIFACT",
+        "MISSING_CONFIG",
+        "MISSING_OR_MALFORMED_CONTRACT_VERSION",
+        "MISSING_SLICE_BACKLOG",
+        "MISSING_SLICE_ID",
+        "MISSING_SLICE_LABEL",
+        "NO_SLICES",
+        "NO_UNCHECKED_SLICE",
+        "ORPHAN_SLICE_BODY",
+        "UNSUPPORTED_BACKLOG_CONTENT",
+        "UNSUPPORTED_BACKLOG_HEADING",
+        "UNSUPPORTED_CHECKBOX_MARKER",
+        "UNSUPPORTED_CONTRACT_VERSION",
+        "UNSUPPORTED_MILESTONE_HEADING",
+        "UNSUPPORTED_SELECTION_RULE",
+        "UNSUPPORTED_SLICE_TYPE"
+      ],
+      "statuses": [
+        "blocked",
+        "ready"
+      ],
+      "warnings": []
+    }
+  },
+  "json_output_keys": {
+    "accept_slice.accepted": [
+      "pipeline_path",
+      "pipeline_sha256",
+      "project_root",
+      "schema_version",
+      "slice_id",
+      "status"
+    ],
+    "accept_slice.blocked": [
+      "errors",
+      "errors[].code",
+      "errors[].line",
+      "errors[].message",
+      "errors[].path",
+      "project_root",
+      "schema_version",
+      "slice_id",
+      "status"
+    ],
+    "accept_slice.unreadable_evidence": [
+      "errors",
+      "errors[].code",
+      "errors[].message",
+      "errors[].path",
+      "schema_version",
+      "slice_id",
+      "status"
+    ],
+    "inspect_result.baseline": [
+      "project_root",
+      "repository",
+      "repository.files",
+      "repository.files.*",
+      "repository.files.*.kind",
+      "repository.files.*.mode",
+      "repository.files.*.sha256",
+      "repository.fingerprint",
+      "repository.git_head",
+      "repository.git_root",
+      "repository.git_status",
+      "repository.git_status[].original_path",
+      "repository.git_status[].path",
+      "repository.git_status[].status",
+      "repository.ignored_files",
+      "repository.ignored_files.*",
+      "repository.ignored_files.*.kind",
+      "repository.ignored_files.*.mode",
+      "repository.ignored_files.*.sha256",
+      "repository.tracked_files",
+      "repository.version_control",
+      "schema_version",
+      "status"
+    ],
+    "inspect_result.inspect": [
+      "baseline_fingerprint",
+      "blocking_errors",
+      "changes",
+      "changes.added",
+      "changes.deleted",
+      "changes.modified",
+      "changes.renamed",
+      "changes.renamed[].from",
+      "changes.renamed[].to",
+      "changes.untracked",
+      "errors",
+      "git_head",
+      "pipeline_path",
+      "pipeline_sha256",
+      "pipeline_unchanged",
+      "pre_existing_conditions",
+      "pre_existing_conditions[].original_path",
+      "pre_existing_conditions[].path",
+      "pre_existing_conditions[].status",
+      "project_root",
+      "raes_artifact_changes",
+      "repository_fingerprint",
+      "schema_version",
+      "scope_review",
+      "scope_review.allowed_path_patterns",
+      "scope_review.decision",
+      "scope_review.deterministically_proven",
+      "scope_review.requires_human_judgment",
+      "scope_review.warnings",
+      "scope_review.warnings[].code",
+      "scope_review.warnings[].message",
+      "scope_review.warnings[].path",
+      "slice_id",
+      "slice_identity_sha256",
+      "slice_label",
+      "slice_type",
+      "slice_unchanged",
+      "status",
+      "validated_pipeline_sha256",
+      "validation",
+      "validation[].command",
+      "validation[].exit_code",
+      "validation[].output",
+      "validation[].result",
+      "validation[].source",
+      "validation_complete",
+      "version_control"
+    ],
+    "inspect_result.inspect_invalid_baseline": [
+      "errors",
+      "errors[].code",
+      "errors[].message",
+      "project_root",
+      "schema_version",
+      "slice_id",
+      "status"
+    ],
+    "inspect_result.inspect_unreadable_input": [
+      "errors",
+      "errors[].code",
+      "errors[].message",
+      "errors[].path",
+      "schema_version",
+      "status"
+    ],
+    "preflight.blocked": [
+      "errors",
+      "errors[].code",
+      "errors[].line",
+      "errors[].message",
+      "errors[].path",
+      "project_root",
+      "status",
+      "supported_contract_version"
+    ],
+    "preflight.ready_config": [
+      "artifact_paths",
+      "artifact_paths.build_intent",
+      "artifact_paths.durable_decisions",
+      "artifact_paths.execution_guidance",
+      "artifact_paths.next_slice",
+      "artifact_paths.system_constraints",
+      "artifact_paths.validation",
+      "artifacts",
+      "artifacts.build_intent",
+      "artifacts.durable_decisions",
+      "artifacts.execution_guidance",
+      "artifacts.next_slice",
+      "artifacts.system_constraints",
+      "artifacts.validation",
+      "config_path",
+      "contract_version",
+      "layout",
+      "pipeline",
+      "pipeline.accepted_count",
+      "pipeline.path",
+      "pipeline.pending_count",
+      "pipeline.sha256",
+      "pipeline.slice_count",
+      "project_root",
+      "slice",
+      "slice.body_markdown",
+      "slice.checked",
+      "slice.declaration",
+      "slice.fields",
+      "slice.id",
+      "slice.identity_sha256",
+      "slice.label",
+      "slice.line",
+      "slice.type",
+      "status",
+      "supported_contract_version"
+    ],
+    "preflight.ready_lite": [
+      "artifact_paths",
+      "artifact_paths.agents",
+      "artifact_paths.durable_decisions",
+      "artifact_paths.next_slice",
+      "artifacts",
+      "artifacts.agents",
+      "artifacts.durable_decisions",
+      "artifacts.next_slice",
+      "config_path",
+      "contract_version",
+      "layout",
+      "pipeline",
+      "pipeline.accepted_count",
+      "pipeline.path",
+      "pipeline.pending_count",
+      "pipeline.sha256",
+      "pipeline.slice_count",
+      "project_root",
+      "slice",
+      "slice.body_markdown",
+      "slice.checked",
+      "slice.declaration",
+      "slice.fields",
+      "slice.id",
+      "slice.identity_sha256",
+      "slice.label",
+      "slice.line",
+      "slice.type",
+      "status",
+      "supported_contract_version"
+    ]
+  },
+  "lite_artifact_paths": {
+    "agents": "AGENTS.md",
+    "durable_decisions": "docs/decisions.md",
+    "next_slice": "docs/pipeline.md"
+  },
+  "slice_format": {
+    "body_field_pattern": "^\\s+-\\s+(scope|out_of_scope|question|experiment|allowed_paths):\\s*(.*?)\\s*$",
+    "body_fields": [
+      "scope",
+      "out_of_scope",
+      "question",
+      "experiment",
+      "allowed_paths"
+    ],
+    "declaration_pattern": "^- \\[([ xX])\\]\\s+([^|]*)\\|([^|]*)\\|(.*)$",
+    "headings": [
+      "## Handoff Notes",
+      "## Slice Backlog"
+    ],
+    "slice_id_pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+    "slice_types": [
+      "execution",
+      "review"
+    ]
+  },
+  "validation_json_input_keys": [
+    "command",
+    "exit_code",
+    "output",
+    "result",
+    "source"
+  ],
+  "versions": {
+    "SCHEMA_VERSION": 1,
+    "SUPPORTED_CONTRACT_VERSION": "1.0"
+  }
+}
