@@ -120,7 +120,7 @@ The pipeline file itself is not edited during a slice: acceptance ticks the chec
   - experiment: `bootstrap-prompt.md` no longer names `.claude/skills/raes-slice/SKILL.md` as the install target, names the `skills/raes-slice/` folder and its `scripts/`, only step 5 changes, and the test suite still passes
   - allowed_paths: bootstrap-prompt.md
 
-- [ ] S-0011 | review | Decide how a decision travels into the shipped kit
+- [x] S-0011 | review | Decide how a decision travels into the shipped kit
 
   - question: when an accepted decision in `docs/decisions.md` changes the shipped kit, how is that recorded? Specifically: how an entry marks whether it concerns the kit or only this repo; how it links to the slice and the release that applied it (a column, a new status, or release notes that cite L-IDs); and whether adopters get any form of the kit's design decisions, given that `docs/` is export-ignored (L-006). The status `promoted` already means "an invariant in `AGENTS.md`" (L-009), so it must not be reused for this
   - scope: read-only inspection of `docs/decisions.md`, `docs/release.md`, `README.md`, `templates/decisions.template.md`, `.gitattributes` and git history, including how S-0002, S-0005 and S-0007 applied L-001 to L-005, L-009 and L-011; propose a decision
@@ -356,3 +356,36 @@ In `bootstrap-prompt.md` step 5 (line 14), replaced "installing the skill at `.c
 - Flags raised: none. A point for the human: "the whole `skills/raes-slice/` folder" includes `tests/` when it's copied from a git checkout, but not from a release archive, where `tests/` is export-ignored. The adapter README has the same ambiguity. The wording was kept parallel to it, inside the slice's scope. If L-013 is accepted, the skill's reference file or install notes could say that `tests/` isn't needed.
 - Proposed decisions: none.
 - Next recommended slice: S-0011 (decide how a decision travels into the shipped kit), as queued.
+
+### S-0011
+
+Answered how an accepted decision reaches the shipped kit, and appended proposed decision L-014 to `docs/decisions.md`. No other file changed. L-014 stays `proposed`. At the review gate the human confirmed the slice, and was told that confirming it doesn't accept L-014.
+
+Findings:
+- **Tracing L-009 and L-011:** neither can be traced from the log alone. L-009's row names no slice. L-011's row names S-0003, but only as evidence that contracts still change; S-0007 applied it. L-012 cites S-0004 and S-0009, also as evidence. So an S-ID in a row doesn't say whether that slice applied the decision. The only traces run backwards and outside the log: S-0005's scope and commit `35e7db3` say "apply L-009", and S-0007's scope and commit `027fc17` name L-011. S-0002 (`7e69ff9`) applied L-001 to L-005 by moving them out of the README.
+- **Releases:** no release has shipped any accepted decision. `v0.1.0` (`7e2b275`) predates every slice, and the 55 commits since then change 8 shipped files with no new tag.
+- **What adopters get:** in `v0.1.0`, adopters did get L-001 to L-005, as a table in `README.md`. S-0002 replaced it with a link to `main`. Today no shipped file names an L-ID, and L-007 (Python 3.10) appears in no shipped file.
+- **Kit or repo:** adding a column would mean editing every existing row, which L-010 forbids. L-014's Why classifies the existing entries:
+  - Repo: L-006
+  - Kit and repo: L-010
+  - Kit: all the others
+- **Status:** a "shipped" status fails L-009's test, because it changes nothing an agent does. `promoted` stays reserved for invariants.
+
+- Validation: `validation.json` recorded the slice's own checks:
+  - `git status --porcelain --ignored` showed only `docs/decisions.md`
+  - the decision-log diff added one line and removed none (L-010)
+  - the history and tag queries ran
+  - the S-ID and L-ID traces across the log, pipeline scopes and commit messages ran
+  - the `v0.1.0` README and S-0002 diff were read
+  - the archive search of `HEAD` and every planned read ran
+
+  Inspection was `validated` with `in_scope`. The only warning was `RAES_ARTIFACT_CHANGED` for `docs/decisions.md`, which is expected. Finding: the unittest suite passes (73 tests).
+- Experiment held: neither L-009 nor L-011 can be traced from the log to the slice and release that shipped it, so the answer is a new proposed decision (L-014), not a wording rule. A further finding: S-IDs that do appear in rows (L-011, L-012) point to evidence, not to the slice that applied the decision.
+- Ignored-path warnings: none. The pinned v0.1.0 inspector predates S-0003 and can't produce them. `git status --porcelain --ignored` showed only `docs/decisions.md` before acceptance.
+- Flags raised: at the start, the slice was on `main`, against L-012 point 1. The human created `s-0011-decision-travel` before preflight. In the dry run, the agent flagged that L-014 would depend on the still-proposed L-013. L-014 states that dependency: without a shipped `CHANGELOG.md` (L-013 point 3), its release link has no home.
+- Proposed decisions: L-014 (how a decision reaches the shipped kit: a `Kit:`/`Repo:` prefix on new entries, "apply L-xxx" in the applying slice's scope and commit, L-IDs per slice in the shipped changelog, and a release-checklist item; no new status, no new column).
+- Effect on queued slices: if L-014 is accepted, S-0012's scope already says "apply L-012 to the shipped kit", which matches part (2). Its commit message should name L-012.
+- Next recommended slices:
+  1. The human decides on L-013 and L-014. L-014 depends on L-013 point 3.
+  2. S-0012 (tell adopters what the kit expects of git), as queued. Its README paragraph may move to the skill's reference file if L-013 is accepted, which needs a human edit to its scope.
+  3. Once both are accepted, an execution slice to add `CHANGELOG.md` with a first entry covering the slices since `v0.1.0`, and the release-checklist items from L-013 and L-014 part (5).
