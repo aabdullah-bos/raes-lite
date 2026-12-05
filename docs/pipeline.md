@@ -130,10 +130,10 @@ The pipeline file itself is not edited during a slice: acceptance ticks the chec
 
 - [ ] S-0012 | execution | Tell adopters what the kit expects of git
 
-  - scope: apply L-012 to the shipped kit, once L-012 is accepted and S-0011 has settled how the change is recorded. In `skills/raes-slice/SKILL.md`, state that the human starts the slice on its own branch before preflight, that nothing is staged, committed or switched between inspection and acceptance (and why: the fingerprint covers `HEAD` and the index), and that the slice's changes, the ticked checkbox and the handoff note go into one commit after step 6, which the agent makes only when the human asks. In `README.md`, add a short paragraph with the same expectations. In `templates/AGENTS.template.md`, add "No pushing, and no creating or moving git tags." to the Forbidden list
-  - out_of_scope: the scripts and their JSON output, `adapters/` (including `settings.example.json`), `bootstrap-prompt.md`, `docs/release.md`, every other step of `SKILL.md`, the pinned copy in `.claude/skills/`
-  - experiment: each of L-012's five points appears in `SKILL.md`, the README paragraph names the branch, the inspection-to-acceptance freeze and the single commit, the template's Forbidden list includes no pushing, and the test suite still passes
-  - allowed_paths: skills/raes-slice/SKILL.md, README.md, templates/AGENTS.template.md
+  - scope: apply L-012 to the shipped kit. In `skills/raes-slice/SKILL.md`, state that the human starts the slice on its own branch before preflight, that nothing is staged, committed or switched between inspection and acceptance (and why: the fingerprint covers `HEAD` and the index), and that the slice's changes, the ticked checkbox and the handoff note go into one commit after step 6, which the agent makes only when the human asks. In `templates/AGENTS.template.md`, add "No pushing, and no creating or moving git tags." to the Forbidden list
+  - out_of_scope: the scripts and their JSON output, `adapters/` (including `settings.example.json`), `bootstrap-prompt.md`, `docs/release.md`, every other step of `SKILL.md`, `README.md` (L-015), the pinned copy in `.claude/skills/`
+  - experiment: each of L-012's five points appears in `SKILL.md`, the template's Forbidden list includes no pushing, and the test suite still passes
+  - allowed_paths: skills/raes-slice/SKILL.md, templates/AGENTS.template.md
 
 
 ## Handoff Notes
