@@ -136,7 +136,7 @@ Use a tagged release, not the tip of `main`. For example, `git archive --format=
 
 Until 1.0, a MINOR version may change a contract: the slice format, the artifact paths, or the scripts' JSON and flags. Pin a tag, and read the [release notes](skills/raes-slice/CHANGELOG.md) before upgrading.
 
-`AGENTS.md`, `CLAUDE.md`, `docs/` and `.claude/` at the root of this repository are for developing the kit, which is built with its own last release. They are not part of the kit and are left out of releases, so don't copy them.
+`AGENTS.md`, `CLAUDE.md`, `docs/`, `.claude/` and `CONTRIBUTING.md` at the root of this repository are for developing the kit, which is built with its own last release. They are not part of the kit and are left out of releases, so don't copy them.
 
 Copy these into the target repo:
 
