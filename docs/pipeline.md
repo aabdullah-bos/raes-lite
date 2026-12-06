@@ -156,6 +156,13 @@ The pipeline file itself is not edited during a slice: acceptance ticks the chec
   - experiment: `git archive` of a tag in a scratch clone produces a `VERSION` file containing exactly that tag; the unittest suite still passes
   - allowed_paths: skills/raes-slice/VERSION, .gitattributes, README.md, skills/raes-slice/reference.md, adapters/claude-code/README.md, docs/release.md, skills/raes-slice/CHANGELOG.md
 
+- [ ] S-0019 | execution | Make the bootstrap prompt install the skill from a release archive
+
+  - scope: in `bootstrap-prompt.md` step 5, say that the `skills/raes-slice/` folder is copied from a release archive (the output of `git archive <tag>`), not from a git checkout, so its `VERSION` file names the installed version instead of the `$Format:%(describe)$` placeholder (S-0018). Bring the folder's contents list up to date (`SKILL.md`, `reference.md`, `CHANGELOG.md`, `VERSION` and `scripts/`). Add S-0019 to the changelog's `## Unreleased` entry
+  - out_of_scope: every other line of `bootstrap-prompt.md`, `README.md`, `reference.md`, `adapters/`, `templates/`, the scripts and tests, `SKILL.md`, the decision log, the pinned copy in `.claude/skills/`, creating tags
+  - experiment: `bootstrap-prompt.md` step 5 names a release archive and `VERSION`, lists all five items in the folder, and is the only part of the file that changes; the changelog lists S-0019; the unittest suite still passes
+  - allowed_paths: bootstrap-prompt.md, skills/raes-slice/CHANGELOG.md
+
 
 ## Handoff Notes
 
