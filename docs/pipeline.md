@@ -149,7 +149,7 @@ The pipeline file itself is not edited during a slice: acceptance ticks the chec
   - experiment: `CONTRIBUTING.md` exists and `git check-attr export-ignore` reports it as set; `README.md` no longer has "Next steps for the kit" or the instruction to run the tests, and its decision-log link names `v0.1.1`, not `main`; `docs/release.md` has the three new items and the extended install-example item; the changelog lists S-0017, and its "Accepted, not yet in the kit" list no longer names L-013 or L-014; and the test suite still passes
   - allowed_paths: CONTRIBUTING.md, .gitattributes, README.md, docs/release.md, skills/raes-slice/CHANGELOG.md
 
-- [ ] S-0018 | execution | Ship a VERSION file in the release archive
+- [x] S-0018 | execution | Ship a VERSION file in the release archive
 
   - scope: add `skills/raes-slice/VERSION` containing `$Format:%(describe)$` and mark it `export-subst` in `.gitattributes`, so `git archive <tag>` writes the tag into it. Check in a throwaway clone that `git archive` of a test tag yields that tag. Update the install and upgrade steps in `README.md`, `skills/raes-slice/reference.md` and `adapters/claude-code/README.md` to say the version is in `VERSION`; add `VERSION` to the archive list in `docs/release.md` step 3; add a new `## Unreleased` entry to the changelog listing S-0018 and its contract change (a new archive file)
   - out_of_scope: the scripts and tests, `SKILL.md`, `bootstrap-prompt.md`, `templates/`, the decision log, the pinned copy in `.claude/skills/`, creating tags
@@ -465,3 +465,22 @@ Applied L-013 points 4 and 5, L-014 parts 4 and 5, and L-015 point 2 to the ship
 - Next recommended slices:
   1. Add `CONTRIBUTING.md` to the list of files left out of releases in `README.md:137` ("Using this kit").
   2. Then release `v0.1.1` by following `docs/release.md`, and refresh the pinned copy.
+
+### S-0018
+
+Added `skills/raes-slice/VERSION` containing `$Format:%(describe)$`, marked `export-subst` in `.gitattributes`, so `git archive` writes the tag into it (git 2.32 or later). The README's install paragraph (`README.md:135`) now says the installed version is in `skills/raes-slice/VERSION`, replacing "Record the version you installed". In `reference.md`, the install list includes `VERSION`, a new paragraph says what it holds and that a git checkout shows the placeholder, and upgrade step 1 points to it. `adapters/claude-code/README.md` says to copy the skill from a release archive so `VERSION` names the version. In `docs/release.md`, step 3 checks that the archived `VERSION` reads `vX.Y.Z`, and step 4 no longer writes `VERSION` by hand. The changelog has a new `## Unreleased` entry with the contract change (a new archive file, an addition) and S-0018.
+
+- Validation: a scratch experiment check had 11 failures before the edits and passed after. The unittest suite passes (73 tests). Inspection was `validated` with `in_scope`, with no warnings.
+- Experiment held, tested indirectly as the human chose (option a), because creating a tag, even in a scratch repo, is forbidden. In a scratch clone with `VERSION` committed, `git archive HEAD` wrote `v0.1.1-2-g8750df1`, matching `git describe --tags`, while the checkout copy kept the placeholder. `git log -1 --format='%(describe)' v0.1.1` printed exactly `v0.1.1`, the same placeholder evaluated on a tagged commit. The direct check comes when `v0.1.2` is tagged, through the new item in `docs/release.md` step 3.
+- Ignored-path warnings: none. The pinned `v0.1.0` inspector can't produce them. `git status --porcelain --ignored` showed only the seven allowed files before acceptance.
+- Flags raised (settled by the human before baseline):
+  - The experiment needed a test tag, which `AGENTS.md` forbids and the deny rules blocked. The human chose option (a), testing without a tag.
+  - The human approved removing the now-redundant `echo vX.Y.Z > .claude/skills/raes-slice/VERSION` from `docs/release.md` step 4, which widened the scope's wording from step 3 to steps 3 and 4.
+- Open points:
+  - Unverified: whether GitHub's "Download ZIP" expands `%(describe)`. Adopters who download a ZIP instead of running `git archive` may see the placeholder.
+  - `bootstrap-prompt.md` (out of scope) copies `skills/raes-slice/` without saying it must come from a release archive. From a git checkout, `VERSION` holds the placeholder.
+  - The scratch clone used for the probe is still in the session scratchpad, outside the repo. The safety check stopped its removal.
+- Proposed decisions: none.
+- Next recommended slices:
+  1. Refresh the pinned copy to `v0.1.1` (`docs/release.md` step 4, done by the human as its own change), so later slices get ignored-path warnings and don't need `PYTHONDONTWRITEBYTECODE=1`.
+  2. Make `bootstrap-prompt.md` step 5 say to copy the skill from a release archive, so `VERSION` is filled in.

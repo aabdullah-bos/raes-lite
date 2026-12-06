@@ -66,7 +66,7 @@ git push origin vX.Y.Z
 git archive vX.Y.Z | tar -t
 ```
 
-- [ ] The archive contains only the kit: `README.md`, `LICENSE`, `bootstrap-prompt.md`, `templates/`, `adapters/` and `skills/raes-slice/` without `tests/`. There should be no `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, `docs/` or `.claude/`. If anything is wrong, fix `.gitattributes` and tag a new PATCH version. Don't move an existing tag.
+- [ ] The archive contains only the kit: `README.md`, `LICENSE`, `bootstrap-prompt.md`, `templates/`, `adapters/` and `skills/raes-slice/` without `tests/`. `skills/raes-slice/VERSION` reads `vX.Y.Z` (check with `git archive vX.Y.Z skills/raes-slice/VERSION | tar -xO`). There should be no `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, `docs/` or `.claude/`. If anything is wrong, fix `.gitattributes` and tag a new PATCH version. Don't move an existing tag.
 - [ ] Optional: `gh release create vX.Y.Z --notes "<what changed, which slices>"`.
 
 ## 4. Refresh the pinned copy (you, as its own change)
@@ -79,7 +79,6 @@ T=$(mktemp -d)
 git archive vX.Y.Z skills/raes-slice | tar -x -C "$T"
 rm -rf .claude/skills/raes-slice
 cp -R "$T/skills/raes-slice" .claude/skills/
-echo vX.Y.Z > .claude/skills/raes-slice/VERSION
 git add -A && git commit -m "Refresh pinned skill to vX.Y.Z"
 git push -u origin HEAD
 ```

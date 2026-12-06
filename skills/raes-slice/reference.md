@@ -30,9 +30,11 @@ To find the cause, run `git status --porcelain --ignored` right after the failur
 
 ## Upgrading an installed kit
 
-The kit is installed by copying this folder (`SKILL.md`, `reference.md`, `CHANGELOG.md` and `scripts/`) into your repo, for example to `.claude/skills/raes-slice/`. `tests/` isn't needed and isn't in release archives.
+The kit is installed by copying this folder (`SKILL.md`, `reference.md`, `CHANGELOG.md`, `VERSION` and `scripts/`) into your repo, for example to `.claude/skills/raes-slice/`. `tests/` isn't needed and isn't in release archives.
 
-1. Read `CHANGELOG.md` in the new version, from your installed version up. Before 1.0, a MINOR version may change a contract: the slice format, the artifact paths, or the scripts' JSON and flags.
+`VERSION` holds the installed version, for example `v0.1.2`. `git archive` writes the tag into it (git 2.32 or later). In a git checkout of the kit it reads `$Format:%(describe)$` instead, so install from a release archive, as in step 3.
+
+1. Read `CHANGELOG.md` in the new version, from your installed version (in `VERSION`) up. Before 1.0, a MINOR version may change a contract: the slice format, the artifact paths, or the scripts' JSON and flags.
 2. Upgrade between slices, never during one. A baseline and an inspection must come from the same version of the scripts.
 3. Replace the whole folder from the new tag:
    ```sh
