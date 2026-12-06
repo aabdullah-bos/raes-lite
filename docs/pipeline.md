@@ -135,7 +135,7 @@ The pipeline file itself is not edited during a slice: acceptance ticks the chec
   - experiment: each of L-012's five points appears in `SKILL.md`, the template's Forbidden list includes no pushing, and the test suite still passes
   - allowed_paths: skills/raes-slice/SKILL.md, templates/AGENTS.template.md
 
-- [ ] S-0016 | execution | Add the skill's reference file and changelog
+- [x] S-0016 | execution | Add the skill's reference file and changelog
 
   - scope: apply L-013, L-014 part (3) and L-015 to the shipped kit. Add `skills/raes-slice/reference.md` for the person or agent running a slice: the git expectations (L-012, consistent with `SKILL.md`'s "Git around a slice"), the Python 3.10 minimum (L-007), the causes of `VALIDATION_STATE_STALE`, and how to upgrade an installed kit. Add `skills/raes-slice/CHANGELOG.md` with one entry covering everything from `v0.1.0` to the next tag (L-015 point 7): the slices it contains, the L-IDs each applied with the decision's one-line summary, every contract change, S-0002's removal of L-001 to L-005 from the README, and any `Kit` decision accepted but not yet in the kit, listed under "Accepted, not yet in the kit". In `SKILL.md`, add one line pointing to `reference.md`. In `README.md`, make the "read the release notes" sentence link to the changelog with a relative path (L-015 point 3)
   - out_of_scope: the scripts, their JSON output and tests, every other line of `README.md` (including the link to the log on `main`), every other line of `SKILL.md`, `docs/release.md` and its checklist items (a later slice), `CONTRIBUTING.md` (a later slice), `bootstrap-prompt.md`, `adapters/`, `templates/`, `.gitattributes`, the decision log, the pinned copy in `.claude/skills/`
@@ -409,3 +409,29 @@ Applied L-012 to the shipped kit. `skills/raes-slice/SKILL.md` has a new "Git ar
 - Proposed decisions: none.
 - Commit: per L-014 part (2), the commit message should name L-012.
 - Next recommended slice: none is queued. Suggested: an execution slice that applies L-013 and L-015 to the shipped kit by adding `skills/raes-slice/reference.md` (git expectations, the Python 3.10 minimum, causes of `VALIDATION_STATE_STALE`, upgrading) and `skills/raes-slice/CHANGELOG.md` with a first entry covering everything since `v0.1.0`. The pinned copy in `.claude/skills/` still lacks this section until the next release refreshes it.
+
+### S-0016
+
+Applied L-013, L-014 part (3) and L-015 to the shipped kit, and carried L-007 and L-012 into it. Added `skills/raes-slice/reference.md` with four sections: git around a slice (L-012's five points, with the reasons), the Python 3.10 minimum (L-007), the causes of `VALIDATION_STATE_STALE`, and how to upgrade an installed kit. Added `skills/raes-slice/CHANGELOG.md` with an `## Unreleased` entry covering everything since `v0.1.0`. It has four sections:
+- **Contract changes:** all additions. S-0003 added `ignored_files` and `IGNORED_PATH_CHANGED`, and this slice adds two files to the archive.
+- **Slices:** all 11 execution slices that changed a shipped file, each with the L-IDs it applied and their one-line summaries. Under S-0002 it lists the L-001 to L-005 that were removed from the README.
+- **Other changes:** commits `d9a555b` and `9279a39`.
+- **Accepted, not yet in the kit:** L-008, L-010, the rest of L-013, and L-014 part 4.
+
+It ends with a stub `## v0.1.0` entry. `SKILL.md` gained one line at the end of Setup, pointing to `reference.md`. `README.md:137` now links "release notes" to `skills/raes-slice/CHANGELOG.md` with a relative path.
+
+- Validation: a scratch experiment check had 37 failures before the edits and passed after. It checked that both files exist and aren't export-ignored, the four topics, every slice and its L-IDs, the accepted-not-yet list, the one-line diffs in `SKILL.md` and `README.md`, and that only the allowed paths changed. The unittest suite passes (73 tests). Inspection was `validated` with `in_scope`, with no warnings.
+- Experiment held: both files are inside `skills/raes-slice/` and `git check-attr export-ignore` leaves them unspecified. `reference.md` covers all four topics. The changelog names S-0001 to S-0008, S-0012, S-0015 and S-0016 with their L-IDs (S-0010 and S-0013 changed only export-ignored files). `SKILL.md` and `README.md` each gained only the one link. The test suite still passes.
+- Ignored-path warnings: none. The pinned `v0.1.0` inspector can't produce them. `git status --porcelain --ignored` showed only the four allowed files before acceptance.
+- Flags raised (all settled by the human before baseline, who chose the agent's recommendations):
+  - The changelog heading is `## Unreleased`, to be renamed at tag time. All contract changes are additions, so L-011 makes the next tag a PATCH (`v0.1.1`).
+  - The changelog lists S-0016 as applying L-007, L-012, L-013 and L-014 part 3, and describes L-015 as the repo decision that chose the file locations. The scope said "apply" only for L-013, L-014(3) and L-015 (L-015 point 6).
+  - Commits `d9a555b` and `9279a39` changed `README.md` without a slice. They're listed under "Other changes".
+  - The "Accepted, not yet in the kit" list is the agent's judgment. L-008 is listed because no shipped file says S-0000 runs without the scripts.
+- Correction during the slice: `reference.md` first blamed a "type annotation" for the Python 3.10 failure. `accept_slice.py:20` builds a type alias at module load, so the wording was fixed.
+- Proposed decisions: none.
+- Commit: per L-014 part (2), the commit message should name L-007, L-012, L-013, L-014 and L-015.
+- Next recommended slices:
+  1. Release-checklist items in `docs/release.md` (L-013 point 5 and L-014 part 5). These cover renaming `## Unreleased` at tag time, checking the accepted-not-yet list, and updating user docs for contract changes.
+  2. `CONTRIBUTING.md`: move the README's developer material there and fix `README.md:156` for archive users (L-013 point 4, L-015 point 2).
+  3. Make the README's decision-log link name a tag instead of `main` (L-014 part 4).
