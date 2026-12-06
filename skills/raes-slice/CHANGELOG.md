@@ -34,6 +34,7 @@ All are additions. None removes or renames anything.
 - **S-0012:** `SKILL.md` has a "Git around a slice" section, and the AGENTS template forbids pushing and tagging. Applied L-012: each slice runs on its own branch; nobody stages, commits or switches branches between inspection and acceptance; one commit per slice, made by the agent only when asked; pushing, PRs, merging and tagging are human steps.
 - **S-0015:** the bootstrap prompt installs the whole `skills/raes-slice/` folder, not only `SKILL.md`, so the scripts are installed too. Applied no decision.
 - **S-0016:** added `reference.md` and this changelog. `SKILL.md` links to `reference.md`, and the README links to the changelog. Applied L-007 (the scripts need Python 3.10 or later), L-012 (git around a slice, restated in `reference.md`), L-013 (shipped docs are split by where they're read; the docs for running a slice ship inside `skills/raes-slice/`) and L-014 part 3 (each changelog entry lists its slices and the L-IDs they applied). File locations follow L-015, a decision about this repository.
+- **S-0017:** moved the README's developer material (how to run the tests, which release archives don't contain, and the roadmap) to `CONTRIBUTING.md` in the raes-lite repository, which isn't part of the kit. The README links to it, and its link to the decision log names `v0.1.1` instead of `main`. The repository's release checklist gained items for this changelog and for user docs. Applied L-013 points 4 and 5 (developer material leaves the README; the release checklist covers the changelog entry and updating user docs for every contract change and kit decision) and L-014 parts 4 and 5 (the README's link to the decision log names the tag; before tagging, every accepted kit decision is in the changelog or listed as not yet in the kit). The file's location follows L-015, a decision about this repository.
 
 ### Other changes
 
@@ -44,8 +45,6 @@ All are additions. None removes or renames anything.
 
 - **L-008:** S-0000 (orientation) runs outside the scripted flow, with no preflight, baseline or inspection. No shipped file says so yet.
 - **L-010:** in the decision log, "append-only" means no existing entry is edited or deleted, except that a human may change its Status cell; adding entries is always allowed. The decisions template states the rule but not this definition.
-- **L-013, the remaining parts:** move developer material out of the README (for example, the instruction to run the tests, which release archives don't contain), and add release-checklist items for the changelog and user docs.
-- **L-014 part 4:** the README's link to the decision log should name the installed tag, not `main`.
 
 ## v0.1.0
 
