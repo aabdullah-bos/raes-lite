@@ -132,7 +132,7 @@ The core (README, templates, skill) is meant to work with any provider. Each ada
 
 ## Using this kit
 
-Use a tagged release, not the tip of `main`. For example, `git archive --format=tar v0.1.1 | tar -x -C <dir>` gives you the kit without development files or tests. The installed version is in `skills/raes-slice/VERSION`, which `git archive` fills in with the tag. Updating should always be a deliberate step.
+Use a tagged release, not the tip of `main`. For example, `git archive --format=tar v0.1.2 | tar -x -C <dir>` gives you the kit without development files or tests. The installed version is in `skills/raes-slice/VERSION`, which `git archive` fills in with the tag. Updating should always be a deliberate step.
 
 Until 1.0, a MINOR version may change a contract: the slice format, the artifact paths, or the scripts' JSON and flags. Pin a tag, and read the [release notes](skills/raes-slice/CHANGELOG.md) before upgrading.
 
@@ -149,7 +149,7 @@ Then run S-0000 (orientation) using `bootstrap-prompt.md`.
 
 ## Design decisions
 
-The kit's design decisions are recorded in docs/decisions.md in the raes-lite repository: https://github.com/aabdullah-bos/raes-lite/blob/v0.1.1/docs/decisions.md
+The kit's design decisions are recorded in docs/decisions.md in the raes-lite repository: https://github.com/aabdullah-bos/raes-lite/blob/v0.1.2/docs/decisions.md
 
 ## Contributing
 
