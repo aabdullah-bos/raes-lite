@@ -149,6 +149,13 @@ The pipeline file itself is not edited during a slice: acceptance ticks the chec
   - experiment: `CONTRIBUTING.md` exists and `git check-attr export-ignore` reports it as set; `README.md` no longer has "Next steps for the kit" or the instruction to run the tests, and its decision-log link names `v0.1.1`, not `main`; `docs/release.md` has the three new items and the extended install-example item; the changelog lists S-0017, and its "Accepted, not yet in the kit" list no longer names L-013 or L-014; and the test suite still passes
   - allowed_paths: CONTRIBUTING.md, .gitattributes, README.md, docs/release.md, skills/raes-slice/CHANGELOG.md
 
+- [ ] S-0018 | execution | Ship a VERSION file in the release archive
+
+  - scope: add `skills/raes-slice/VERSION` containing `$Format:%(describe)$` and mark it `export-subst` in `.gitattributes`, so `git archive <tag>` writes the tag into it. Check in a throwaway clone that `git archive` of a test tag yields that tag. Update the install and upgrade steps in `README.md`, `skills/raes-slice/reference.md` and `adapters/claude-code/README.md` to say the version is in `VERSION`; add `VERSION` to the archive list in `docs/release.md` step 3; add a new `## Unreleased` entry to the changelog listing S-0018 and its contract change (a new archive file)
+  - out_of_scope: the scripts and tests, `SKILL.md`, `bootstrap-prompt.md`, `templates/`, the decision log, the pinned copy in `.claude/skills/`, creating tags
+  - experiment: `git archive` of a tag in a scratch clone produces a `VERSION` file containing exactly that tag; the unittest suite still passes
+  - allowed_paths: skills/raes-slice/VERSION, .gitattributes, README.md, skills/raes-slice/reference.md, adapters/claude-code/README.md, docs/release.md, skills/raes-slice/CHANGELOG.md
+
 
 ## Handoff Notes
 
