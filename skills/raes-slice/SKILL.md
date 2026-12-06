@@ -11,6 +11,7 @@ Follow the RAES working rules in `AGENTS.md` (Always, Scope, Flag, Stuck). This 
 - `<skill-dir>` is the folder that contains this `SKILL.md`. The scripts need `python3` and `git` and nothing else.
 - `<root>` is the project root. If a `raes.workspace.yaml` exists, use the project named in the request (ask if none is named and there are several). Otherwise use the repository root.
 - Keep session evidence outside the repository: `S=$(mktemp -d)`.
+- `<skill-dir>/reference.md` explains the git rules, the Python version (3.10 or later), the causes of `VALIDATION_STATE_STALE`, and how to upgrade.
 
 ## Git around a slice
 - The human starts each slice on its own branch, created from an up-to-date default branch, before preflight.
