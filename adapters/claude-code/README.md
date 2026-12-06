@@ -10,6 +10,8 @@ Everything Claude Code needs beyond the provider-agnostic core of this kit.
 | `skills/raes-slice/` | `.claude/skills/raes-slice/` |
 | `adapters/claude-code/settings.example.json` | `.claude/settings.json`, after review |
 
+Copy `skills/raes-slice/` from a release archive. Its `VERSION` file then names the installed version.
+
 ## Use
 
 - `/raes-slice` runs the next slice. `/raes-slice --dry-run` previews it without making changes.

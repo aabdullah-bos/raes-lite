@@ -2,6 +2,8 @@
 .gitattributes export-ignore
 .gitignore export-ignore
 skills/raes-slice/tests export-ignore
+# git archive writes the tag into VERSION (needs git 2.32 or later)
+skills/raes-slice/VERSION export-subst
 # Development files for working on the kit with the kit
 AGENTS.md export-ignore
 CLAUDE.md export-ignore

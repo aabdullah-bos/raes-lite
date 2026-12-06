@@ -4,6 +4,18 @@ The release notes for the RAES Lite kit, one entry per tag, newest first. Each e
 
 The contracts are the slice declaration line and its body fields, the lite artifact paths (`AGENTS.md`, `docs/pipeline.md`, `docs/decisions.md`), the scripts' JSON output and the `validation.json` they read, the scripts' command-line flags, and what a release archive contains. Until 1.0, a MINOR version may change a contract.
 
+## Unreleased
+
+### Contract changes
+
+All are additions. None removes or renames anything.
+
+- **Release archive:** `skills/raes-slice/` now also contains `VERSION`. `git archive` writes the tag into it (git 2.32 or later), so an installed kit names its own version. In a git checkout it reads `$Format:%(describe)$` (S-0018).
+
+### Slices
+
+- **S-0018:** added `VERSION`, filled in by `git archive`. The README, `reference.md` and the Claude Code adapter say where the installed version is. Applied no decision.
+
 ## v0.1.1
 
 Everything since `v0.1.0`.
