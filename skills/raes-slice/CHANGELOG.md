@@ -4,7 +4,7 @@ The release notes for the RAES Lite kit, one entry per tag, newest first. Each e
 
 The contracts are the slice declaration line and its body fields, the lite artifact paths (`AGENTS.md`, `docs/pipeline.md`, `docs/decisions.md`), the scripts' JSON output and the `validation.json` they read, the scripts' command-line flags, and what a release archive contains. Until 1.0, a MINOR version may change a contract.
 
-## Unreleased
+## v0.1.2
 
 ### Contract changes
 
