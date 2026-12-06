@@ -8,13 +8,14 @@ Current work: make the kit safe to build with itself and to release by tag, star
 
 ## Repo map
 - `README.md`: direction, principles and slice contract. Design decisions live in `docs/decisions.md`.
+- `CONTRIBUTING.md`: developer material (how to run the tests, the roadmap, a pointer to `docs/release.md`). It is export-ignored.
 - `bootstrap-prompt.md`: the S-0000 (orientation) prompt adopters paste into their agent.
 - `templates/`: the AGENTS, pipeline and decisions templates that adopters copy.
 - `skills/raes-slice/`: **the product, under development.** `SKILL.md` plus `scripts/` (`preflight.py`, `inspect_result.py`, `accept_slice.py`; Python standard library plus `git` only). `tests/` holds the unittest suite and fixtures, and is left out of releases.
 - `adapters/claude-code/`: CLAUDE template, settings example, install notes. `adapters/codex/`: a placeholder (metadata plus the original Codex skill, for reference).
 - `.claude/skills/raes-slice/`: **pinned copy of the last release (see its `VERSION`), the tool that checks the work.** Never edit it during a slice. It is refreshed only after a release, as its own change.
 - `.claude/settings.json`: shared deny rules.
-- `.gitattributes`: sets what a release archive contains. Dev files (`AGENTS.md`, `CLAUDE.md`, `docs/`, `.claude/`, skill tests) are export-ignored.
+- `.gitattributes`: sets what a release archive contains. Dev files (`AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, `docs/`, `.claude/`, skill tests) are export-ignored.
 - `docs/pipeline.md`, `docs/decisions.md`: this repo's slice backlog and its single canonical decision log (see L-006).
 - `docs/release.md`: the release checklist (versions, tagging, refreshing the pinned copy).
 - Releases are git tags. There is no CI in the repo.

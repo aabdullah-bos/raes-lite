@@ -53,7 +53,10 @@ On an up-to-date `main`:
   ```sh
   git diff <previous-tag> -- skills/raes-slice/tests/fixtures/contract.json
   ```
-- [ ] If you want the README's install example to name the new version, update it now in its own commit.
+- [ ] In `skills/raes-slice/CHANGELOG.md`, `## Unreleased` is renamed to the new tag (for example `## v0.1.1`).
+- [ ] Every `Kit` decision accepted since the previous tag is either in the changelog with the slice that applied it, or listed there under "Accepted, not yet in the kit" (L-014 part 5).
+- [ ] `README.md`, `skills/raes-slice/SKILL.md` and `skills/raes-slice/reference.md` are updated for every contract change and every accepted decision that changes the kit (L-013 point 5).
+- [ ] If you want the README's install example to name the new version, update it now in its own commit. In the same commit, make the README's decision-log link name the new tag.
 
 ## 3. Tag and publish (you)
 
@@ -63,7 +66,7 @@ git push origin vX.Y.Z
 git archive vX.Y.Z | tar -t
 ```
 
-- [ ] The archive contains only the kit: `README.md`, `LICENSE`, `bootstrap-prompt.md`, `templates/`, `adapters/` and `skills/raes-slice/` without `tests/`. There should be no `AGENTS.md`, `CLAUDE.md`, `docs/` or `.claude/`. If anything is wrong, fix `.gitattributes` and tag a new PATCH version. Don't move an existing tag.
+- [ ] The archive contains only the kit: `README.md`, `LICENSE`, `bootstrap-prompt.md`, `templates/`, `adapters/` and `skills/raes-slice/` without `tests/`. There should be no `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, `docs/` or `.claude/`. If anything is wrong, fix `.gitattributes` and tag a new PATCH version. Don't move an existing tag.
 - [ ] Optional: `gh release create vX.Y.Z --notes "<what changed, which slices>"`.
 
 ## 4. Refresh the pinned copy (you, as its own change)
