@@ -135,6 +135,13 @@ The pipeline file itself is not edited during a slice: acceptance ticks the chec
   - experiment: each of L-012's five points appears in `SKILL.md`, the template's Forbidden list includes no pushing, and the test suite still passes
   - allowed_paths: skills/raes-slice/SKILL.md, templates/AGENTS.template.md
 
+- [ ] S-0016 | execution | Add the skill's reference file and changelog
+
+  - scope: apply L-013, L-014 part (3) and L-015 to the shipped kit. Add `skills/raes-slice/reference.md` for the person or agent running a slice: the git expectations (L-012, consistent with `SKILL.md`'s "Git around a slice"), the Python 3.10 minimum (L-007), the causes of `VALIDATION_STATE_STALE`, and how to upgrade an installed kit. Add `skills/raes-slice/CHANGELOG.md` with one entry covering everything from `v0.1.0` to the next tag (L-015 point 7): the slices it contains, the L-IDs each applied with the decision's one-line summary, every contract change, S-0002's removal of L-001 to L-005 from the README, and any `Kit` decision accepted but not yet in the kit, listed under "Accepted, not yet in the kit". In `SKILL.md`, add one line pointing to `reference.md`. In `README.md`, make the "read the release notes" sentence link to the changelog with a relative path (L-015 point 3)
+  - out_of_scope: the scripts, their JSON output and tests, every other line of `README.md` (including the link to the log on `main`), every other line of `SKILL.md`, `docs/release.md` and its checklist items (a later slice), `CONTRIBUTING.md` (a later slice), `bootstrap-prompt.md`, `adapters/`, `templates/`, `.gitattributes`, the decision log, the pinned copy in `.claude/skills/`
+  - experiment: both files exist inside `skills/raes-slice/` and are not export-ignored; `reference.md` covers all four topics; the changelog names every execution slice since `v0.1.0` that changed a shipped file, with the L-IDs it applied; `SKILL.md` and `README.md` each gain only the one link; and the test suite still passes
+  - allowed_paths: skills/raes-slice/reference.md, skills/raes-slice/CHANGELOG.md, skills/raes-slice/SKILL.md, README.md
+
 
 ## Handoff Notes
 
