@@ -128,7 +128,7 @@ The pipeline file itself is not edited during a slice: acceptance ticks the chec
   - experiment: at least one accepted decision (L-009 or L-011) can't be traced from the log alone to the slice and release that shipped it, so the answer needs a new proposed decision and not just a rule for wording entries
   - allowed_paths: docs/decisions.md
 
-- [ ] S-0012 | execution | Tell adopters what the kit expects of git
+- [x] S-0012 | execution | Tell adopters what the kit expects of git
 
   - scope: apply L-012 to the shipped kit. In `skills/raes-slice/SKILL.md`, state that the human starts the slice on its own branch before preflight, that nothing is staged, committed or switched between inspection and acceptance (and why: the fingerprint covers `HEAD` and the index), and that the slice's changes, the ticked checkbox and the handoff note go into one commit after step 6, which the agent makes only when the human asks. In `templates/AGENTS.template.md`, add "No pushing, and no creating or moving git tags." to the Forbidden list
   - out_of_scope: the scripts and their JSON output, `adapters/` (including `settings.example.json`), `bootstrap-prompt.md`, `docs/release.md`, every other step of `SKILL.md`, `README.md` (L-015), the pinned copy in `.claude/skills/`
@@ -389,3 +389,16 @@ Findings:
   1. The human decides on L-013 and L-014. L-014 depends on L-013 point 3.
   2. S-0012 (tell adopters what the kit expects of git), as queued. Its README paragraph may move to the skill's reference file if L-013 is accepted, which needs a human edit to its scope.
   3. Once both are accepted, an execution slice to add `CHANGELOG.md` with a first entry covering the slices since `v0.1.0`, and the release-checklist items from L-013 and L-014 part (5).
+
+### S-0012
+
+Applied L-012 to the shipped kit. `skills/raes-slice/SKILL.md` has a new "Git around a slice" section between Setup and step 1, with all five of L-012's points: (1) the human starts each slice on its own branch, from an up-to-date default branch, before preflight; (2) the tree needn't be clean at baseline, because pre-existing changes are recorded as `pre_existing_conditions`; (3) nobody stages, commits or switches branches between inspection and acceptance, because the fingerprint covers `HEAD` and the index and any of these gives `VALIDATION_STATE_STALE`; (4) the changes, the ticked checkbox and the handoff note go into one commit after step 6, which the agent makes only when the human asks; (5) pushing, PRs, merging and tagging are human steps. Step 6 gained one line pointing to the section. `templates/AGENTS.template.md` gained "No pushing, and no creating or moving git tags." in its Forbidden list. No other step of `SKILL.md` changed.
+
+- Validation: the experiment check (a scratch script that looks for each point inside the section, checks where the section sits, checks the step 6 pointer and the template line) failed with 8 failures before the edits and passed after. The unittest suite passes (73 tests). Inspection was `validated` with `in_scope`, with no warnings. Only the two allowed paths changed.
+- Experiment held: all five of L-012's points appear in `SKILL.md`, the template's Forbidden list includes no pushing, and the test suite still passes.
+- Ignored-path warnings: none. `git status --porcelain --ignored` showed only the two allowed files before acceptance.
+- Flags raised: in the dry run, the agent flagged that the scope named three of L-012's points while the experiment required all five, and that "every other step of `SKILL.md`" didn't say where the text could go. The human chose all five points in one section after Setup, plus a one-line pointer in step 6.
+- Open point: preflight doesn't check the branch, so point (1) is guidance only. Enforcing it would be a script change.
+- Proposed decisions: none.
+- Commit: per L-014 part (2), the commit message should name L-012.
+- Next recommended slice: none is queued. Suggested: an execution slice that applies L-013 and L-015 to the shipped kit by adding `skills/raes-slice/reference.md` (git expectations, the Python 3.10 minimum, causes of `VALIDATION_STATE_STALE`, upgrading) and `skills/raes-slice/CHANGELOG.md` with a first entry covering everything since `v0.1.0`. The pinned copy in `.claude/skills/` still lacks this section until the next release refreshes it.

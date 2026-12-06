@@ -12,6 +12,13 @@ Follow the RAES working rules in `AGENTS.md` (Always, Scope, Flag, Stuck). This 
 - `<root>` is the project root. If a `raes.workspace.yaml` exists, use the project named in the request (ask if none is named and there are several). Otherwise use the repository root.
 - Keep session evidence outside the repository: `S=$(mktemp -d)`.
 
+## Git around a slice
+- The human starts each slice on its own branch, created from an up-to-date default branch, before preflight.
+- The tree doesn't have to be clean at baseline. Anything already changed is recorded as `pre_existing_conditions`, and only changes made after the baseline count.
+- Between inspection and acceptance, nobody stages, commits or switches branches. The inspection fingerprint covers `HEAD` and the index (`git status`), so any of these blocks acceptance with `VALIDATION_STATE_STALE`.
+- After acceptance and the handoff note (step 6), the slice's changes, the ticked checkbox and the note go into one commit. The agent makes that commit only when the human asks.
+- Pushing, opening PRs, merging and tagging are human steps.
+
 ## 1. Preflight (deterministic)
 ```sh
 python3 <skill-dir>/scripts/preflight.py --project-root <root> > "$S/preflight.json"
@@ -65,4 +72,4 @@ python3 <skill-dir>/scripts/accept_slice.py --project-root <root> --evidence-jso
 Never tick the checkbox by hand.
 
 ## 6. Handoff note, then stop
-After acceptance, or after a blocked or unvalidated result, append a handoff note under `## Handoff Notes`, headed with the slice ID. Cover what was done, the validation results, flags raised, proposed decisions, the next recommended slice, and (if the slice has an `experiment:` line) whether the prediction held, with the evidence. A note for an unfinished slice starts with `BLOCKED:`. Then stop. Do not start the next slice.
+After acceptance, or after a blocked or unvalidated result, append a handoff note under `## Handoff Notes`, headed with the slice ID. Cover what was done, the validation results, flags raised, proposed decisions, the next recommended slice, and (if the slice has an `experiment:` line) whether the prediction held, with the evidence. A note for an unfinished slice starts with `BLOCKED:`. Then stop. Do not start the next slice. Commit only if the human asks (see Git around a slice).
