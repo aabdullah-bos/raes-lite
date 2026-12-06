@@ -11,7 +11,7 @@ I'm adopting RAES Lite in this repo. Start by reading the RAES Lite kit's `READM
 2. **Draft `AGENTS.md`** from `templates/AGENTS.template.md`. Fill in only what you can verify from the repo; mark anything you're inferring. Leave Invariants as "None yet" and Intent blank. List everything you couldn't determine as Unknowns, each with the evidence that would settle it.
 3. **Draft `docs/pipeline.md`** from the template. Keep S-0000 as this slice, and propose 2–3 follow-up slices in the declaration format `- [ ] <id> | <execution|review> | <label>`, each with `scope`, `out_of_scope`, `question` (for review slices) and `experiment` lines. Don't invent goals: ask me for the two-line intent of the current work first.
 4. **Create `docs/decisions.md`** from the template, with no entries.
-5. **Apply the adapter for this agent** by following `adapters/<provider>/README.md`. For Claude Code, that means creating `CLAUDE.md` and copying the whole `skills/raes-slice/` folder (`SKILL.md` and `scripts/`) to `.claude/skills/raes-slice/`.
+5. **Apply the adapter for this agent** by following `adapters/<provider>/README.md`. For Claude Code, that means creating `CLAUDE.md` and copying the whole `skills/raes-slice/` folder (`SKILL.md`, `reference.md`, `CHANGELOG.md`, `VERSION` and `scripts/`) to `.claude/skills/raes-slice/`. Copy it from a release archive (the output of `git archive <tag>`), not from a git checkout, so that `VERSION` names the installed version instead of a `$Format:%(describe)$` placeholder.
 6. **Propose permission settings** based on the adapter's example (for Claude Code, `adapters/claude-code/settings.example.json`), adjusted to the tools this repo actually uses.
 
 **Ground rules**
