@@ -14,6 +14,7 @@ Shared guidance for every AI coding agent working in this repository. This file 
 ## Forbidden
 - No `apply`, `destroy`, `import` or state-changing commands, and no write calls to cloud APIs. Applies go through CI or a human.
 - No edits to `AGENTS.md`, or to intent and invariants anywhere. Propose changes in the handoff note.
+- No pushing, and no creating or moving git tags.
 <!-- Add environment- or account-specific prohibitions here. -->
 
 ## Invariants
