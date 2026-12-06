@@ -156,6 +156,13 @@ The pipeline file itself is not edited during a slice: acceptance ticks the chec
   - experiment: `git archive` of a tag in a scratch clone produces a `VERSION` file containing exactly that tag; the unittest suite still passes
   - allowed_paths: skills/raes-slice/VERSION, .gitattributes, README.md, skills/raes-slice/reference.md, adapters/claude-code/README.md, docs/release.md, skills/raes-slice/CHANGELOG.md
 
+- [x] S-0019 | execution | Make the bootstrap prompt install the skill from a release archive
+
+  - scope: in `bootstrap-prompt.md` step 5, say that the `skills/raes-slice/` folder is copied from a release archive (the output of `git archive <tag>`), not from a git checkout, so its `VERSION` file names the installed version instead of the `$Format:%(describe)$` placeholder (S-0018). Bring the folder's contents list up to date (`SKILL.md`, `reference.md`, `CHANGELOG.md`, `VERSION` and `scripts/`). Add S-0019 to the changelog's `## Unreleased` entry
+  - out_of_scope: every other line of `bootstrap-prompt.md`, `README.md`, `reference.md`, `adapters/`, `templates/`, the scripts and tests, `SKILL.md`, the decision log, the pinned copy in `.claude/skills/`, creating tags
+  - experiment: `bootstrap-prompt.md` step 5 names a release archive and `VERSION`, lists all five items in the folder, and is the only part of the file that changes; the changelog lists S-0019; the unittest suite still passes
+  - allowed_paths: bootstrap-prompt.md, skills/raes-slice/CHANGELOG.md
+
 
 ## Handoff Notes
 
@@ -484,3 +491,17 @@ Added `skills/raes-slice/VERSION` containing `$Format:%(describe)$`, marked `exp
 - Next recommended slices:
   1. Refresh the pinned copy to `v0.1.1` (`docs/release.md` step 4, done by the human as its own change), so later slices get ignored-path warnings and don't need `PYTHONDONTWRITEBYTECODE=1`.
   2. Make `bootstrap-prompt.md` step 5 say to copy the skill from a release archive, so `VERSION` is filled in.
+
+### S-0019
+
+In `bootstrap-prompt.md` step 5 (line 14), the skill folder's contents list now reads `SKILL.md`, `reference.md`, `CHANGELOG.md`, `VERSION` and `scripts/`, up from `SKILL.md` and `scripts/`. A new sentence says to copy it from a release archive (the output of `git archive <tag>`), not from a git checkout, so that `VERSION` names the installed version instead of the `$Format:%(describe)$` placeholder (S-0018). The changelog's `## Unreleased` entry lists S-0019 under Slices. It's not a contract change. No other line or file changed.
+
+- Validation: a scratch experiment check had 8 failures before the edits and passed after. It checked that step 5 names a release archive, `git archive`, a git checkout and all five items; that the `bootstrap-prompt.md` diff is one hunk at line 14; that S-0019 is in the changelog's Slices list and not under Contract changes; and that only the two allowed paths changed. The unittest suite passes (73 tests). Inspection was `validated` with `in_scope`, with no warnings.
+- Experiment held: step 5 names a release archive and `VERSION` and lists all five items, it is the only part of the file that changed, the changelog lists S-0019, and the test suite still passes.
+- Ignored-path warnings: none. The pinned `v0.1.0` inspector can't produce them. `git status --porcelain --ignored` showed only the two allowed files before acceptance.
+- Flags raised: none.
+- Open point: still unverified, whether GitHub's "Download ZIP" expands `%(describe)`. Step 5 names `git archive` explicitly for that reason.
+- Proposed decisions: none.
+- Next recommended slices:
+  1. Refresh the pinned copy to `v0.1.1` (`docs/release.md` step 4, done by the human as its own change, writing `VERSION` by hand this once, because the `v0.1.1` archive has no `VERSION`).
+  2. Release `v0.1.2` with S-0018 and S-0019, and check through step 3 that the archived `VERSION` reads `v0.1.2`. That is the direct test of S-0018's experiment.

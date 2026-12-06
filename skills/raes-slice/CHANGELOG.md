@@ -15,6 +15,7 @@ All are additions. None removes or renames anything.
 ### Slices
 
 - **S-0018:** added `VERSION`, filled in by `git archive`. The README, `reference.md` and the Claude Code adapter say where the installed version is. Applied no decision.
+- **S-0019:** the bootstrap prompt says to copy the skill folder from a release archive, so `VERSION` names the installed version, and lists everything in the folder. Applied no decision.
 
 ## v0.1.1
 
