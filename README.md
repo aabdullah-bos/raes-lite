@@ -132,7 +132,7 @@ The core (README, templates, skill) is meant to work with any provider. Each ada
 
 ## Using this kit
 
-Use a tagged release, not the tip of `main`. For example, `git archive --format=tar v0.1.0 | tar -x -C <dir>` gives you the kit without development files or tests. Record the version you installed so that updating is a deliberate step.
+Use a tagged release, not the tip of `main`. For example, `git archive --format=tar v0.1.1 | tar -x -C <dir>` gives you the kit without development files or tests. Record the version you installed so that updating is a deliberate step.
 
 Until 1.0, a MINOR version may change a contract: the slice format, the artifact paths, or the scripts' JSON and flags. Pin a tag, and read the [release notes](skills/raes-slice/CHANGELOG.md) before upgrading.
 
