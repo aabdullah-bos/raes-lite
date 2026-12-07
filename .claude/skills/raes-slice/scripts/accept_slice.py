@@ -11,6 +11,8 @@ import tempfile
 from pathlib import Path
 from typing import Any, Callable
 
+sys.dont_write_bytecode = True  # Never leave __pycache__/ next to the scripts.
+
 from inspect_result import SCHEMA_VERSION, InspectionFailure, _repository_state
 from preflight import PreflightFailure, make_error, parse_pipeline, sha256_text
 

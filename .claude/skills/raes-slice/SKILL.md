@@ -11,6 +11,14 @@ Follow the RAES working rules in `AGENTS.md` (Always, Scope, Flag, Stuck). This 
 - `<skill-dir>` is the folder that contains this `SKILL.md`. The scripts need `python3` and `git` and nothing else.
 - `<root>` is the project root. If a `raes.workspace.yaml` exists, use the project named in the request (ask if none is named and there are several). Otherwise use the repository root.
 - Keep session evidence outside the repository: `S=$(mktemp -d)`.
+- `<skill-dir>/reference.md` explains the git rules, the Python version (3.10 or later), the causes of `VALIDATION_STATE_STALE`, and how to upgrade.
+
+## Git around a slice
+- The human starts each slice on its own branch, created from an up-to-date default branch, before preflight.
+- The tree doesn't have to be clean at baseline. Anything already changed is recorded as `pre_existing_conditions`, and only changes made after the baseline count.
+- Between inspection and acceptance, nobody stages, commits or switches branches. The inspection fingerprint covers `HEAD` and the index (`git status`), so any of these blocks acceptance with `VALIDATION_STATE_STALE`.
+- After acceptance and the handoff note (step 6), the slice's changes, the ticked checkbox and the note go into one commit. The agent makes that commit only when the human asks.
+- Pushing, opening PRs, merging and tagging are human steps.
 
 ## 1. Preflight (deterministic)
 ```sh
@@ -58,11 +66,11 @@ python3 <skill-dir>/scripts/inspect_result.py inspect --project-root <root> \
 The slice's `allowed_paths` are applied automatically, and `--allowed-path` adds more. Review the reported changes and warnings against the slice's scope, then rerun with `--scope-decision in_scope` or `out_of_scope`. Statuses: `validated`, `ready_for_review`, `implemented_but_not_validated`, `blocked`.
 
 ## 5. Review gate and acceptance
-Show a short summary with the riskiest change or open question first, plus the inspection status. Ask the human to confirm completion (yes or no). Only after an explicit yes, and only when the status is `validated`:
+Show a short summary. Start by listing every `IGNORED_PATH_CHANGED` warning from inspection, with its path, or say plainly that there are none: these are the only sign that the slice wrote to a gitignored file such as `.env`, and `git diff` never shows them. Then give the riskiest change or open question, plus the inspection status. Ask the human to confirm completion (yes or no). Only after an explicit yes, and only when the status is `validated`:
 ```sh
 python3 <skill-dir>/scripts/accept_slice.py --project-root <root> --evidence-json "$S/inspection.json" --slice-id <id>
 ```
 Never tick the checkbox by hand.
 
 ## 6. Handoff note, then stop
-After acceptance, or after a blocked or unvalidated result, append a handoff note under `## Handoff Notes`, headed with the slice ID. Cover what was done, the validation results, flags raised, proposed decisions, the next recommended slice, and (if the slice has an `experiment:` line) whether the prediction held, with the evidence. A note for an unfinished slice starts with `BLOCKED:`. Then stop. Do not start the next slice.
+After acceptance, or after a blocked or unvalidated result, append a handoff note under `## Handoff Notes`, headed with the slice ID. Cover what was done, the validation results, flags raised, proposed decisions, the next recommended slice, and (if the slice has an `experiment:` line) whether the prediction held, with the evidence. A note for an unfinished slice starts with `BLOCKED:`. Then stop. Do not start the next slice. Commit only if the human asks (see Git around a slice).
