@@ -165,12 +165,11 @@ The pipeline file itself is not edited during a slice: acceptance ticks the chec
 
 - [ ] S-0020 | review | Test running a slice with every RAES file locally excluded
 
-  - scope: in a disposable git repo outside this one, put `raes.config.yaml` at the root and AGENTS.md, pipeline and decisions under `.raes/`, all listed in `.git/info/exclude`; point the config's keys at `.raes/`; run the released scripts from outside that repo through preflight, baseline, inspection and acceptance, once for an execution slice and once for a review slice; record every status, error and warning
+  - scope: create a disposable git repo with `mktemp -d`, outside this one; using the v0.1.2 scripts run from outside that repo with `PYTHONDONTWRITEBYTECODE=1`, run preflight, baseline, inspection and acceptance for one execution slice and one review slice in two variants: (A) lite layout, with `AGENTS.md`, `docs/pipeline.md` and `docs/decisions.md` at their default paths, all listed in `.git/info/exclude`; (B) config layout, with `raes.config.yaml` at the root and every source role pointing into `.raes/`, all listed in `.git/info/exclude`; record every status, error and warning, and what each variant costs a repo that already has an `AGENTS.md` or `docs/`
   - out_of_scope: any change to scripts, templates or adapters; hash tracking; a versioned sidecar; agents other than Claude Code
-  - question: can the full slice flow run unchanged when every RAES file is excluded through `.git/info/exclude`, and what breaks or gets weaker?
-  - experiment: preflight, inspection and acceptance all succeed; an edit to the excluded decision log shows only as an `IGNORED_PATH_CHANGED` warning; `git status` in the disposable repo shows only the slice's own change
+  - question: can the full slice flow run unchanged when every RAES file is excluded through `.git/info/exclude`, in the lite layout and in the config layout, and what breaks or gets weaker in each?
+  - experiment: in both variants, preflight, inspection and acceptance all succeed; an edit to the excluded decision log shows only as an `IGNORED_PATH_CHANGED` warning; `git status` in the disposable repo shows only the slice's own change
   - allowed_paths: docs/decisions.md
-
 
 ## Handoff Notes
 
