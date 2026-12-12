@@ -163,6 +163,14 @@ The pipeline file itself is not edited during a slice: acceptance ticks the chec
   - experiment: `bootstrap-prompt.md` step 5 names a release archive and `VERSION`, lists all five items in the folder, and is the only part of the file that changes; the changelog lists S-0019; the unittest suite still passes
   - allowed_paths: bootstrap-prompt.md, skills/raes-slice/CHANGELOG.md
 
+- [ ] S-0020 | review | Test running a slice with every RAES file locally excluded
+
+  - scope: in a disposable git repo outside this one, put `raes.config.yaml` at the root and AGENTS.md, pipeline and decisions under `.raes/`, all listed in `.git/info/exclude`; point the config's keys at `.raes/`; run the released scripts from outside that repo through preflight, baseline, inspection and acceptance, once for an execution slice and once for a review slice; record every status, error and warning
+  - out_of_scope: any change to scripts, templates or adapters; hash tracking; a versioned sidecar; agents other than Claude Code
+  - question: can the full slice flow run unchanged when every RAES file is excluded through `.git/info/exclude`, and what breaks or gets weaker?
+  - experiment: preflight, inspection and acceptance all succeed; an edit to the excluded decision log shows only as an `IGNORED_PATH_CHANGED` warning; `git status` in the disposable repo shows only the slice's own change
+  - allowed_paths: docs/decisions.md
+
 
 ## Handoff Notes
 
