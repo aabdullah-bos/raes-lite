@@ -163,7 +163,7 @@ The pipeline file itself is not edited during a slice: acceptance ticks the chec
   - experiment: `bootstrap-prompt.md` step 5 names a release archive and `VERSION`, lists all five items in the folder, and is the only part of the file that changes; the changelog lists S-0019; the unittest suite still passes
   - allowed_paths: bootstrap-prompt.md, skills/raes-slice/CHANGELOG.md
 
-- [ ] S-0020 | review | Test running a slice with every RAES file locally excluded
+- [x] S-0020 | review | Test running a slice with every RAES file locally excluded
 
   - scope: create a disposable git repo with `mktemp -d`, outside this one; using the v0.1.2 scripts run from outside that repo with `PYTHONDONTWRITEBYTECODE=1`, run preflight, baseline, inspection and acceptance for one execution slice and one review slice in two variants: (A) lite layout, with `AGENTS.md`, `docs/pipeline.md` and `docs/decisions.md` at their default paths, all listed in `.git/info/exclude`; (B) config layout, with `raes.config.yaml` at the root and every source role pointing into `.raes/`, all listed in `.git/info/exclude`; record every status, error and warning, and what each variant costs a repo that already has an `AGENTS.md` or `docs/`
   - out_of_scope: any change to scripts, templates or adapters; hash tracking; a versioned sidecar; agents other than Claude Code
@@ -512,3 +512,47 @@ In `bootstrap-prompt.md` step 5 (line 14), the skill folder's contents list now 
 - Next recommended slices:
   1. Refresh the pinned copy to `v0.1.1` (`docs/release.md` step 4, done by the human as its own change, writing `VERSION` by hand this once, because the `v0.1.1` archive has no `VERSION`).
   2. Release `v0.1.2` with S-0018 and S-0019, and check through step 3 that the archived `VERSION` reads `v0.1.2`. That is the direct test of S-0018's experiment.
+
+### S-0020
+
+Answered whether the full slice flow runs unchanged when every RAES file is excluded through `.git/info/exclude`, and appended proposed decision L-016 to `docs/decisions.md`. No other file changed. L-016 stays `proposed`. At the review gate the human confirmed the slice, and was told that confirming it doesn't accept L-016.
+
+What ran: a probe script in the session scratchpad ran the pinned v0.1.2 scripts, from outside every repo and with `PYTHONDONTWRITEBYTECODE=1`, against throwaway repos made with `mktemp -d`. At the human's request, each variant also got a sub-case where the repo already tracks its own `AGENTS.md` and `docs/guide.md`. A lite run with tracked RAES files served as a control.
+- Main runs (lite excluded and config excluded, each with and without that pre-existing `AGENTS.md` and `docs/`, plus the control): each ran an execution slice (S-0001, edits `src/app.py`), then a simulated human commit, then a review slice (S-0002, appends to the decision log).
+- Negative runs (each excluded layout and the control): a review slice that edits `AGENTS.md`; a review slice that edits the pipeline; a decision-log edit after inspection; a review slice that writes to `src/`.
+
+Findings:
+- **Main runs:** every preflight was `ready`, every inspection `validated` with no errors, every acceptance `accepted`, and every checkbox was ticked. The review slice's decision-log edit gave only `IGNORED_PATH_CHANGED`. In the tracked control, the same edit gives `UNEXPLAINED_CHANGE` and `RAES_ARTIFACT_CHANGED`.
+- **Weaker when excluded:**
+  - A review slice that edits an excluded `AGENTS.md` (or `.raes/AGENTS.md`) is `validated` and accepted, with only `IGNORED_PATH_CHANGED`. The control was `blocked` with `REVIEW_SLICE_CHANGED_UNPERMITTED_PATH`. `RAES_ARTIFACT_CHANGED` never fires for an excluded artifact.
+  - A decision-log edit after inspection doesn't block acceptance. The control was blocked with `VALIDATION_STATE_STALE`.
+  - Ticked checkboxes, handoff notes and decisions never reach git. `git clean -ndX` lists them all for removal. A new worktree doesn't have them, so preflight there gives `MISSING_CONFIG`, or `MISSING_ARTIFACT` when a tracked `AGENTS.md` exists.
+- **Still holds:** an edit to the excluded pipeline is blocked with `PIPELINE_CHANGED_BEFORE_ACCEPTANCE`, because the inspector compares the pipeline file's hash directly. A review slice that writes to tracked `src/` is still blocked.
+- **Cost for a repo that already has an `AGENTS.md` or `docs/`:**
+  - Lite: excluding a tracked `AGENTS.md` does nothing. RAES text merged into it showed ` M AGENTS.md` in every `git status`, and it was recorded as a pre-existing condition at every baseline. `docs/pipeline.md` and `docs/decisions.md` can be excluded on their own inside a tracked `docs/`.
+  - Config: the tracked `AGENTS.md` and `docs/` stay untouched.
+
+- Validation: `validation.json` recorded the slice's own checks:
+  - `git status --porcelain --ignored` showed only `docs/decisions.md`
+  - the decision-log diff added one line and removed none (L-010)
+  - the probe ran all 8 cases
+  - the 39 throwaway directories were all under `$TMPDIR`, outside the repo, and were removed
+
+  Inspection was `validated` with `in_scope`. The only warning was `RAES_ARTIFACT_CHANGED` for `docs/decisions.md`, which is expected. Finding: the unittest suite passes (73 tests).
+- Experiment: partly held.
+  - Held: in both layouts, preflight, inspection and acceptance all succeed, and the decision-log edit shows only as `IGNORED_PATH_CHANGED`.
+  - Held without a pre-existing tracked `AGENTS.md`: `git status` shows only the slice's own change (` M src/app.py` for the execution slice, nothing for the review slice).
+  - Failed in the lite layout with a tracked `AGENTS.md`: ` M AGENTS.md` stays in `git status`.
+  - The experiment didn't predict the three weaknesses above.
+- Ignored-path warnings in this repo: none.
+- Flags raised:
+  - In the dry run, the rescope was uncommitted. The human committed it as `2c0ba29` after baseline and before inspection. The pipeline content matched preflight's hash, so inspection and acceptance weren't affected. The first `git status` check failed because it still expected the rescope to be uncommitted. The check was corrected and rerun.
+  - The human asked for the sub-case with a pre-existing tracked `AGENTS.md` and `docs/` (dry-run flag 3).
+- Open points:
+  - Untested: how Claude Code finds `.raes/AGENTS.md` without a tracked `CLAUDE.md` that imports it.
+  - The probe script and its results are in the session scratchpad, outside the repo.
+- Proposed decisions: L-016 (excluding RAES files is supported but weaker; use the config layout under `.raes/`; document the weakened guarantees in `reference.md`; whether the inspector should snapshot ignored artifact paths is left to the human).
+- Next recommended slices:
+  1. The human decides on L-016, including its point (4).
+  2. If L-016 is accepted, an execution slice that applies it to the shipped kit: a "Keeping RAES files out of git" section in `skills/raes-slice/reference.md`, and a changelog entry.
+  3. A review slice on how Claude Code finds `.raes/AGENTS.md` without tracked files, for example from user-level memory or a local, untracked instructions file.
